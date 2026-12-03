@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YASTIN VILLARROEL — HORIZONTE CURVO GIRATORIO + ZORRO + 4 UNIVERSOS
+   YASTIN VILLARROEL CANCINO — HORIZONTE CURVO + ZORRO PIXEL HD (24x16)
    ========================================================================== */
 
 (() => {
@@ -39,7 +39,6 @@
   nextThemeBtn.addEventListener('click', () => applyThemeByIndex(themeIndex + 1));
   themeLabel.addEventListener('click', () => applyThemeByIndex(themeIndex + 1));
 
-  // Deslizar (drag / swipe) sobre el horizonte curvo para cambiar de estilo
   let dragStartX = null;
   horizonSvg.addEventListener('pointerdown', (e) => { dragStartX = e.clientX; });
   window.addEventListener('pointerup', (e) => {
@@ -51,7 +50,7 @@
     }
   });
 
-  // --- EASTER EGG AL HACER CLIC EN EL ZORRO ---
+  // Easter Egg al hacer clic en el zorro
   foxStage.addEventListener('click', () => {
     const key = THEME_ORDER[themeIndex];
     if (key === 'pixel') {
@@ -65,7 +64,7 @@
     }
   });
 
-  // --- SCROLL HORIZONTAL SUAVE + ROTACIÓN DEL TERRENO BAJO EL ZORRO ---
+  // --- SCROLL HORIZONTAL SUAVE + ROTACIÓN DEL TERRENO ---
   const isDesktop = () => window.innerWidth >= 960;
   let targetScrollX = 0;
   let smoothScrollX = 0;
@@ -112,7 +111,6 @@
   function updateWorld(progress, velocity) {
     const clamped = Math.max(0, Math.min(1, progress));
 
-    // El terreno curvo gira en sentido contrario al avance (efecto planeta / dino)
     if (Math.abs(velocity) > 0.35) {
       dashOffset += velocity * 0.45;
       if (arcTrack) arcTrack.style.strokeDashoffset = `${dashOffset}px`;
@@ -153,24 +151,36 @@
     requestAnimationFrame(animateLoop);
   }
 
-  // --- ZORRO PIXEL-ART EN CANVAS (16x11 detallado + desintegración píxel a píxel) ---
+  // --- ZORRO PIXEL-ART HD (24x16 píxeles, 4 tonos + desintegración píxel a píxel) ---
   const pCanvas = document.getElementById('pixel-fox-canvas');
   const ctx = pCanvas.getContext('2d');
+  // O=naranja vivo, S=sombra terracota, W=crema, D=patas oscuras, E=ojo/nariz
   const FOX_GRID = [
-    '...........O.O..',
-    '..........OOOO..',
-    '..........OEOOO.',
-    '.........OOOOOWW',
-    '..WW....OOOOOWW.',
-    '.WWOO..OOOOOOO..',
-    'WOOOOO.OOOOOO...',
-    '.OOOOOOOOOOOO...',
-    '..OO..OOWWOO....',
-    '......O....O....',
-    '.....DD...DD....'
+    '................O..O....',
+    '...............OO.OO....',
+    '...............OWOOWO...',
+    '..............OOOOOOO...',
+    '..............OOEOOOOO..',
+    '.............OOOOOOOOWW.',
+    '...WWW......OOOOOOOOWWW.',
+    '..WWWOO....OOOOOOOOOWW..',
+    '.WWOOOOO..OOOOOOOOOOW...',
+    '.WOOOOOO.OOOOOOOOOOO....',
+    '..OOOOOSSOOOOOOOOO......',
+    '...SSSSSSOOOWWWOO.......',
+    '.......SOO....OO........',
+    '.......SO.....SO........',
+    '......DD......DD........',
+    '.....DD.......DD........'
   ];
-  const PALETTE = { O: '#ff9f1c', W: '#faf6eb', D: '#1b1b2f', E: '#11111a' };
-  const CELL = 4.2;
+  const PALETTE = {
+    O: '#ff9f1c',
+    S: '#d96b14',
+    W: '#faf6eb',
+    D: '#1a1829',
+    E: '#0c0b14'
+  };
+  const CELL = 3.2;
   const particles = [];
 
   for (let r = 0; r < FOX_GRID.length; r++) {
@@ -178,7 +188,7 @@
       const ch = FOX_GRID[r][c];
       if (ch === '.') continue;
       const hx = 10 + c * CELL;
-      const hy = 5 + r * CELL;
+      const hy = 4 + r * CELL;
       particles.push({ hx, hy, x: hx, y: hy, vx: 0, vy: 0, color: PALETTE[ch], alpha: 1 });
     }
   }
@@ -191,9 +201,9 @@
     pixelTimer = 0;
     particles.forEach((p) => {
       const angle = Math.random() * Math.PI * 2;
-      const spd = 1.5 + Math.random() * 2.8;
+      const spd = 1.3 + Math.random() * 2.8;
       p.vx = Math.cos(angle) * spd;
-      p.vy = Math.sin(angle) * spd - 1.2;
+      p.vy = Math.sin(angle) * spd - 1.1;
       p.alpha = 1;
     });
   }
@@ -201,7 +211,8 @@
   function renderPixelFox() {
     ctx.clearRect(0, 0, pCanvas.width, pCanvas.height);
     const moving = foxStage.classList.contains('moving');
-    const bob = moving ? Math.sin(performance.now() * 0.024) * 2.2 : 0;
+    const t = performance.now() * 0.022;
+    const bob = moving ? Math.sin(t) * 2.0 : 0;
 
     if (pixelState === 'scatter') {
       pixelTimer++;
@@ -210,9 +221,9 @@
         p.y += p.vy;
         p.vx *= 0.94;
         p.vy *= 0.94;
-        p.alpha = Math.max(0.1, p.alpha - 0.032);
+        p.alpha = Math.max(0.08, p.alpha - 0.032);
       });
-      if (pixelTimer > 25) { pixelState = 'reform'; pixelTimer = 0; }
+      if (pixelTimer > 26) { pixelState = 'reform'; pixelTimer = 0; }
     } else if (pixelState === 'reform') {
       pixelTimer++;
       let done = true;
@@ -232,7 +243,7 @@
       ctx.globalAlpha = p.alpha;
       ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.roundRect(p.x, p.y + (pixelState === 'idle' ? bob : 0), CELL - 0.3, CELL - 0.3, 1.1);
+      ctx.roundRect(p.x, p.y + (pixelState === 'idle' ? bob : 0), CELL - 0.25, CELL - 0.25, 0.85);
       ctx.fill();
     });
     ctx.globalAlpha = 1;
@@ -272,7 +283,6 @@
     }
   });
 
-  // Inicio
   const saved = (() => { try { return localStorage.getItem('yastin_portfolio_theme'); } catch { return null; } })();
   const initIdx = THEME_ORDER.indexOf(saved);
   applyThemeByIndex(initIdx >= 0 ? initIdx : 0);
