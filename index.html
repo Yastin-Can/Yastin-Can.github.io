@@ -1,103 +1,332 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth" data-theme="minimal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yastin Villarroel — Desarrollador Frontend & Full-Stack</title>
-  <meta name="description" content="Portafolio de Yastin Villarroel Cancino. Desarrollador Frontend (React / TypeScript) y Full-Stack Junior (Python / Django / FastAPI) en Santiago y Valparaíso, Chile." />
+  <title>Yastin Villarroel — Frontend & Full-Stack Developer</title>
+  <meta name="description" content="Portafolio interactivo de Yastin Villarroel Cancino. Desarrollador Frontend (React / TypeScript) y Full-Stack Junior (Python / Django / FastAPI) en Santiago y Valparaíso, Chile." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    /* ==========================================================
+       SISTEMA DE 4 UNIVERSOS VISUALES EN VIVO
+       minimal | elegante | gamer | pixel
+       ========================================================== */
+    :root, [data-theme="minimal"] {
+      --bg: #fafafa;
+      --bg-card: #ffffff;
+      --bg-nav: rgba(250, 250, 250, 0.85);
+      --text: #111827;
+      --text-muted: #52525b;
+      --accent: #ea580c;
+      --accent-fg: #ffffff;
+      --border: #e4e4e7;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --font-body: 'Inter', sans-serif;
+      --font-display: 'Inter', sans-serif;
+      --bg-pattern: none;
+    }
+
+    [data-theme="elegante"] {
+      --bg: #0c0a09;
+      --bg-card: #161311;
+      --bg-nav: rgba(12, 10, 9, 0.88);
+      --text: #f5f0e6;
+      --text-muted: #a89f91;
+      --accent: #d4af37;
+      --accent-fg: #0c0a09;
+      --border: rgba(212, 175, 55, 0.24);
+      --radius: 4px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      --font-body: 'Inter', sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --bg-pattern: radial-gradient(circle at 20% 0%, rgba(212, 175, 55, 0.08), transparent 45%);
+    }
+
+    [data-theme="gamer"] {
+      --bg: #050714;
+      --bg-card: #0c1026;
+      --bg-nav: rgba(5, 7, 20, 0.88);
+      --text: #eef2ff;
+      --text-muted: #94a3b8;
+      --accent: #00f5d4;
+      --accent-fg: #050714;
+      --border: rgba(0, 245, 212, 0.35);
+      --radius: 12px;
+      --shadow: 0 0 24px rgba(0, 245, 212, 0.12), inset 0 0 0 1px rgba(168, 85, 247, 0.18);
+      --font-body: 'Inter', sans-serif;
+      --font-display: 'Orbitron', sans-serif;
+      --bg-pattern:
+        linear-gradient(rgba(0, 245, 212, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+    }
+
+    [data-theme="pixel"] {
+      --bg: #1b1b2f;
+      --bg-card: #242442;
+      --bg-nav: rgba(27, 27, 47, 0.96);
+      --text: #fef9ef;
+      --text-muted: #b8c0ff;
+      --accent: #ff9f1c;
+      --accent-fg: #1b1b2f;
+      --border: #fef9ef;
+      --radius: 0px;
+      --shadow: 6px 6px 0px #0f0f1a;
+      --font-body: 'VT323', monospace;
+      --font-display: 'Press Start 2P', monospace;
+      --bg-pattern: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: var(--bg-pattern);
+      color: var(--text);
+      font-family: var(--font-body);
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    [data-theme="gamer"] body {
+      background-size: 36px 36px;
+    }
+
+    [data-theme="pixel"] body {
+      background-size: 16px 16px;
+      font-size: 1.2rem;
+      image-rendering: pixelated;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    [data-theme="pixel"] h1 {
+      font-size: clamp(1.35rem, 3.2vw, 2.2rem) !important;
+      line-height: 1.45 !important;
+    }
+
+    [data-theme="pixel"] h2 {
+      font-size: 1.1rem !important;
+      line-height: 1.5 !important;
+    }
+
+    [data-theme="pixel"] h3 {
+      font-size: 0.95rem !important;
+      line-height: 1.5 !important;
+    }
+
+    [data-theme="elegante"] h1 em,
+    [data-theme="elegante"] .accent-word {
+      font-style: italic;
+    }
+
+    .theme-nav {
+      background: var(--bg-nav);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="pixel"] .theme-nav {
+      border-bottom: 3px solid var(--border);
+    }
+
+    .theme-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    [data-theme="pixel"] .theme-card {
+      border-width: 3px;
+    }
+
+    [data-theme="gamer"] .theme-card:hover {
+      box-shadow: 0 0 30px rgba(0, 245, 212, 0.22), 0 0 12px rgba(168, 85, 247, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .theme-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-accent {
+      color: var(--accent);
+    }
+
+    .theme-btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-radius: var(--radius);
+      border: 2px solid var(--accent);
+      transition: all 0.2s ease;
+    }
+
+    [data-theme="pixel"] .theme-btn-primary {
+      box-shadow: 4px 4px 0 #0f0f1a;
+      border-color: #fef9ef;
+    }
+
+    [data-theme="gamer"] .theme-btn-primary {
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.45);
+    }
+
+    .theme-btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .theme-btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: all 0.2s ease;
+    }
+
+    [data-theme="pixel"] .theme-btn-secondary {
+      border-width: 3px;
+      box-shadow: 4px 4px 0 #0f0f1a;
+    }
+
+    .theme-btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .theme-chip {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      background: transparent;
+    }
+
+    .theme-divider {
+      border-top: 1px solid var(--border);
+    }
+
+    .switcher-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    [data-theme="pixel"] .switcher-btn {
+      border-radius: 0;
+      border-width: 2px;
+    }
+
+    .switcher-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
   </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-orange-500/30">
+<body class="antialiased">
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-zinc-950/80 border-b border-zinc-800/80">
-    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between">
-      <a href="#" class="font-extrabold tracking-tight text-white flex items-center gap-2">
+  <header class="sticky top-0 z-40 backdrop-blur-md theme-nav">
+    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+      <a href="#" class="font-display font-bold tracking-tight flex items-center gap-2 text-sm sm:text-base">
         <span class="text-lg">🦊</span>
         <span>Yastin Villarroel</span>
       </a>
-      <nav class="hidden sm:flex items-center gap-6 text-sm text-zinc-400">
-        <a href="#proyectos" class="hover:text-white transition">Proyectos</a>
-        <a href="#experiencia" class="hover:text-white transition">Experiencia</a>
-        <a href="#servicios" class="hover:text-white transition">Servicios Web</a>
-        <a href="#contacto" class="hover:text-white transition">Contacto</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm theme-muted">
+        <a href="#proyectos" class="hover:opacity-80 transition">Proyectos</a>
+        <a href="#experiencia" class="hover:opacity-80 transition">Experiencia</a>
+        <a href="#servicios" class="hover:opacity-80 transition">Servicios Web</a>
+        <a href="#contacto" class="hover:opacity-80 transition">Contacto</a>
       </nav>
       <a href="https://wa.me/56932171655?text=Hola%20Yastin%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
          target="_blank" rel="noopener noreferrer"
-         class="bg-orange-500 hover:bg-orange-400 text-zinc-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition">
+         class="theme-btn-primary font-bold text-xs sm:text-sm px-4 py-2">
         Hablemos
       </a>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="max-w-5xl mx-auto px-5 pt-16 pb-20 sm:pt-24 sm:pb-24">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 mb-6">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span>Disponible en Santiago y Valparaíso, Chile • Presencial, Híbrido o Remoto</span>
+  <!-- Hero + Selector de Estilos en Vivo -->
+  <section class="max-w-5xl mx-auto px-5 pt-14 pb-20 sm:pt-20 sm:pb-24">
+    <!-- Barra interactiva de estilos -->
+    <div class="theme-card p-3 sm:p-4 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <span class="theme-accent font-bold">✦ Prueba mi versatilidad UI:</span>
+        <span id="theme-caption" class="theme-muted">Minimalismo limpio y funcional</span>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Selector de estilo visual">
+        <button data-set-theme="minimal" class="switcher-btn active text-xs px-3 py-1.5">Minimalista</button>
+        <button data-set-theme="elegante" class="switcher-btn text-xs px-3 py-1.5">Elegante</button>
+        <button data-set-theme="gamer" class="switcher-btn text-xs px-3 py-1.5">Gamer / Cyber</button>
+        <button data-set-theme="pixel" class="switcher-btn text-xs px-3 py-1.5">Pixel 8-bit</button>
+      </div>
     </div>
 
-    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.08] max-w-3xl">
-      Construyo interfaces web rápidas y productos reales con <span class="text-orange-400">React, Python e IA</span>.
+    <div class="inline-flex items-center gap-2 px-3 py-1 theme-chip text-xs mb-6">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>Santiago &amp; Valparaíso, Chile • Presencial, Híbrido o Remoto</span>
+    </div>
+
+    <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-3xl">
+      De lo minimalista a lo editorial o 8-bit: construyo productos web con <span class="theme-accent accent-word">React, Python e IA</span>.
     </h1>
 
-    <p class="mt-5 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
-      Soy <strong class="text-zinc-200">Yastin Villarroel Cancino</strong>, estudiante de Ingeniería en Informática (PUCV) y Técnico en Programación. Me especializo en desarrollo Frontend (<strong class="text-zinc-200">React + TypeScript</strong>), integración de APIs y desarrollo Full-Stack con <strong class="text-zinc-200">Python (Django / FastAPI)</strong>.
+    <p class="mt-5 text-base sm:text-lg theme-muted max-w-2xl leading-relaxed">
+      Soy <strong>Yastin Villarroel Cancino</strong>, estudiante de Ingeniería en Informática (PUCV) y Técnico en Programación. Me adapto a la identidad de cada marca o equipo: desde interfaces sobrias para startups hasta experiencias interactivas, integrando <strong>React + TypeScript</strong>, APIs y <strong>Python (Django / FastAPI)</strong>.
     </p>
 
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#proyectos" class="bg-white hover:bg-zinc-200 text-zinc-950 font-bold px-6 py-3 rounded-xl text-sm transition">
+      <a href="#proyectos" class="theme-btn-primary font-bold px-6 py-3 text-sm">
         Ver proyectos destacados
       </a>
       <a href="https://github.com/Yastin-Can" target="_blank" rel="noopener noreferrer"
-         class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold px-5 py-3 rounded-xl text-sm transition">
+         class="theme-btn-secondary font-semibold px-5 py-3 text-sm">
         GitHub ↗
       </a>
       <a href="https://www.linkedin.com/in/yastin-villarroel-cancino/" target="_blank" rel="noopener noreferrer"
-         class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold px-5 py-3 rounded-xl text-sm transition">
+         class="theme-btn-secondary font-semibold px-5 py-3 text-sm">
         LinkedIn ↗
       </a>
     </div>
   </section>
 
   <!-- Proyectos -->
-  <section id="proyectos" class="max-w-5xl mx-auto px-5 py-16 border-t border-zinc-900">
-    <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Trabajo propio</p>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Proyectos Destacados</h2>
+  <section id="proyectos" class="max-w-5xl mx-auto px-5 py-16 theme-divider">
+    <p class="text-xs font-bold uppercase tracking-widest theme-accent">Trabajo propio</p>
+    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Proyectos Destacados</h2>
 
-    <div class="mt-10 space-y-12">
+    <div class="mt-10 space-y-10">
       <!-- Brotal -->
-      <article class="bg-zinc-900/50 border border-zinc-800 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-7 bg-zinc-900 p-4 flex flex-col gap-3 justify-center">
-          <img src="./assets/brotal-arbol.jpg" alt="Brotal Árbol de Habilidades con IA" class="rounded-xl border border-zinc-800 w-full object-cover" loading="lazy" />
-          <img src="./assets/brotal-ia.jpg" alt="Brotal Configuración Multi-IA BYOK" class="rounded-xl border border-zinc-800 w-full object-cover" loading="lazy" />
+      <article class="theme-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 p-4 flex flex-col gap-3 justify-center">
+          <img src="./assets/brotal-arbol.jpg" alt="Brotal Árbol de Habilidades con IA" class="w-full object-cover" style="border-radius: var(--radius); border: 1px solid var(--border);" loading="lazy" />
+          <img src="./assets/brotal-ia.jpg" alt="Brotal Configuración Multi-IA BYOK" class="w-full object-cover" style="border-radius: var(--radius); border: 1px solid var(--border);" loading="lazy" />
         </div>
         <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 theme-chip theme-accent">
               Open Source • IA Local-First
             </span>
-            <h3 class="text-2xl font-extrabold text-white mt-4">Brotal</h3>
-            <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+            <h3 class="font-display text-2xl font-extrabold mt-4">Brotal</h3>
+            <p class="text-sm theme-muted mt-3 leading-relaxed">
               Motor open-source de estudio activo que convierte apuntes universitarios en árboles interactivos de habilidades con evaluación a ciegas, repetición espaciada, <em>Code Lab</em>, voz neural sincronizada (<code>edge-tts</code>) y enrutamiento multi-IA gratuito (Groq, Gemini Free y Ollama local).
             </p>
             <div class="mt-5 flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200">React + Vite</span>
-              <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200">TypeScript</span>
-              <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200">Python / FastAPI</span>
-              <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200">SQLite FTS5</span>
-              <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200">LLMs / edge-tts</span>
+              <span class="px-2.5 py-1 theme-chip">React + Vite</span>
+              <span class="px-2.5 py-1 theme-chip">TypeScript</span>
+              <span class="px-2.5 py-1 theme-chip">Python / FastAPI</span>
+              <span class="px-2.5 py-1 theme-chip">SQLite FTS5</span>
+              <span class="px-2.5 py-1 theme-chip">LLMs / edge-tts</span>
             </div>
           </div>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="https://github.com/brotal-study/brotal-core" target="_blank" rel="noopener noreferrer"
-               class="bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-xs px-4 py-2.5 rounded-lg transition">
+               class="theme-btn-primary font-bold text-xs px-4 py-2.5">
               Ver repositorio en GitHub ↗
             </a>
           </div>
@@ -105,34 +334,34 @@
       </article>
 
       <!-- AuraCut -->
-      <article class="bg-zinc-900/50 border border-zinc-800 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-7 bg-zinc-900 p-4 flex flex-col gap-3 justify-center">
-          <img src="./assets/auracut-hero.jpg" alt="AuraCut Perfil de Barbero" class="rounded-xl border border-zinc-800 w-full object-cover" loading="lazy" />
-          <img src="./assets/auracut-mapa.jpg" alt="AuraCut Ficha y Mapa Interactivo" class="rounded-xl border border-zinc-800 w-full object-cover" loading="lazy" />
+      <article class="theme-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 p-4 flex flex-col gap-3 justify-center">
+          <img src="./assets/auracut-hero.jpg" alt="AuraCut Perfil de Barbero" class="w-full object-cover" style="border-radius: var(--radius); border: 1px solid var(--border);" loading="lazy" />
+          <img src="./assets/auracut-mapa.jpg" alt="AuraCut Ficha y Mapa Interactivo" class="w-full object-cover" style="border-radius: var(--radius); border: 1px solid var(--border);" loading="lazy" />
         </div>
         <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 theme-chip theme-accent">
               Producto Web • Geolocalización
             </span>
-            <h3 class="text-2xl font-extrabold text-white mt-4">AuraCut</h3>
-            <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
-              Perfiles web con identidad propia y exploración en mapa interactivo para conectar clientes según su tipo de cabello y estilo con barberos especializados. Incluye comparador interactivo <em>Antes / Después</em> y validación directa en terreno en Valparaíso y Quilpué.
+            <h3 class="font-display text-2xl font-extrabold mt-4">AuraCut</h3>
+            <p class="text-sm theme-muted mt-3 leading-relaxed">
+              Perfiles web con identidad propia y exploración en mapa interactivo para conectar clientes según su tipo de cabello y estilo con barberos especializados. Incluye comparador interactivo <em>Antes / Después</em> y validación en terreno en Valparaíso y Quilpué.
             </p>
             <div class="mt-5 flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200">React</span>
-              <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200">TypeScript</span>
-              <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200">Leaflet / Maps</span>
-              <span class="px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200">GitHub Pages</span>
+              <span class="px-2.5 py-1 theme-chip">React</span>
+              <span class="px-2.5 py-1 theme-chip">TypeScript</span>
+              <span class="px-2.5 py-1 theme-chip">Leaflet / Maps</span>
+              <span class="px-2.5 py-1 theme-chip">GitHub Pages</span>
             </div>
           </div>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="https://yastin-can.github.io/AuraCut/" target="_blank" rel="noopener noreferrer"
-               class="bg-orange-500 hover:bg-orange-400 text-zinc-950 font-bold text-xs px-4 py-2.5 rounded-lg transition">
+               class="theme-btn-primary font-bold text-xs px-4 py-2.5">
               Probar demo en vivo ↗
             </a>
             <a href="https://github.com/Yastin-Can/AuraCut" target="_blank" rel="noopener noreferrer"
-               class="bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition">
+               class="theme-btn-secondary font-semibold text-xs px-4 py-2.5">
               Código fuente ↗
             </a>
           </div>
@@ -142,42 +371,42 @@
   </section>
 
   <!-- Experiencia y Formación -->
-  <section id="experiencia" class="max-w-5xl mx-auto px-5 py-16 border-t border-zinc-900">
+  <section id="experiencia" class="max-w-5xl mx-auto px-5 py-16 theme-divider">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
       <div>
-        <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Trayectoria</p>
-        <h2 class="text-2xl font-extrabold text-white mt-1">Experiencia</h2>
-        <div class="mt-6 bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6">
+        <p class="text-xs font-bold uppercase tracking-widest theme-accent">Trayectoria</p>
+        <h2 class="font-display text-2xl font-extrabold mt-1">Experiencia</h2>
+        <div class="mt-6 theme-card p-6">
           <div class="flex items-baseline justify-between gap-2">
-            <h3 class="font-bold text-white">Repartes</h3>
-            <span class="text-xs text-zinc-400">Dic 2024 – Mar 2025</span>
+            <h3 class="font-display font-bold">Repartes</h3>
+            <span class="text-xs theme-muted">Dic 2024 – Mar 2025</span>
           </div>
-          <p class="text-xs text-orange-400 font-semibold mt-1">Desarrollador Frontend / Full-Stack (Práctica Profesional)</p>
-          <ul class="mt-4 space-y-2 text-sm text-zinc-400 list-disc pl-4">
-            <li>Desarrollo y mejora de interfaces web en <strong class="text-zinc-200">React + TypeScript</strong> con tareas de complejidad creciente.</li>
-            <li>Integración de recepción, almacenamiento y envío de mensajes de audio adaptando una librería open-source con <strong class="text-zinc-200">WaliAPI</strong>.</li>
-            <li>Apoyo en backend y base de datos con <strong class="text-zinc-200">Python (Django)</strong> y Beekeeper Studio.</li>
+          <p class="text-xs theme-accent font-semibold mt-1">Desarrollador Frontend / Full-Stack (Práctica Profesional)</p>
+          <ul class="mt-4 space-y-2 text-sm theme-muted list-disc pl-4">
+            <li>Desarrollo y mejora de interfaces web en <strong>React + TypeScript</strong> con tareas de complejidad creciente.</li>
+            <li>Integración de recepción, almacenamiento y envío de mensajes de audio adaptando una librería open-source con <strong>WaliAPI</strong>.</li>
+            <li>Apoyo en backend y base de datos con <strong>Python (Django)</strong> y Beekeeper Studio.</li>
           </ul>
         </div>
       </div>
 
       <div>
-        <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Estudios</p>
-        <h2 class="text-2xl font-extrabold text-white mt-1">Formación</h2>
+        <p class="text-xs font-bold uppercase tracking-widest theme-accent">Estudios</p>
+        <h2 class="font-display text-2xl font-extrabold mt-1">Formación</h2>
         <div class="mt-6 space-y-4">
-          <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
+          <div class="theme-card p-5">
             <div class="flex items-baseline justify-between gap-2">
-              <h3 class="font-bold text-white text-sm">Pontificia Universidad Católica de Valparaíso (PUCV)</h3>
-              <span class="text-xs text-zinc-400">2025 – Presente</span>
+              <h3 class="font-display font-bold text-sm">Pontificia Universidad Católica de Valparaíso (PUCV)</h3>
+              <span class="text-xs theme-muted">2025 – Presente</span>
             </div>
-            <p class="text-xs text-zinc-400 mt-1">Ingeniería en Informática • Python, C y Java</p>
+            <p class="text-xs theme-muted mt-1">Ingeniería en Informática • Python, C y Java</p>
           </div>
-          <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
+          <div class="theme-card p-5">
             <div class="flex items-baseline justify-between gap-2">
-              <h3 class="font-bold text-white text-sm">Colegio Arturo Matte Larraín (SIP)</h3>
-              <span class="text-xs text-zinc-400">2020 – 2024</span>
+              <h3 class="font-display font-bold text-sm">Colegio Arturo Matte Larraín (SIP)</h3>
+              <span class="text-xs theme-muted">2020 – 2024</span>
             </div>
-            <p class="text-xs text-zinc-400 mt-1">Técnico de Nivel Medio en Programación • HTML, CSS, JS, Python (Flask/Jinja), MySQL</p>
+            <p class="text-xs theme-muted mt-1">Técnico de Nivel Medio en Programación • HTML, CSS, JS, Python (Flask/Jinja), MySQL</p>
           </div>
         </div>
       </div>
@@ -185,35 +414,65 @@
   </section>
 
   <!-- Servicios Web para Negocios Locales -->
-  <section id="servicios" class="max-w-5xl mx-auto px-5 py-16 border-t border-zinc-900">
-    <div class="bg-gradient-to-br from-zinc-900 to-zinc-950 border border-zinc-800 rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+  <section id="servicios" class="max-w-5xl mx-auto px-5 py-16 theme-divider">
+    <div class="theme-card p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
       <div class="max-w-xl">
-        <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Servicios Freelance • Santiago &amp; Valparaíso</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">¿Tienes un negocio local y necesitas presencia web?</h2>
-        <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
-          Diseño y entrego en <strong class="text-zinc-200">48 a 72 horas</strong> páginas web rápidas, catálogos con reserva directa a WhatsApp y optimización de Google Maps para barberías, estéticas, restaurantes, consultas y pymes.
+        <p class="text-xs font-bold uppercase tracking-widest theme-accent">Servicios Freelance • Santiago &amp; Valparaíso</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">¿Tienes un negocio local y necesitas presencia web?</h2>
+        <p class="text-sm theme-muted mt-3 leading-relaxed">
+          Diseño y entrego en <strong>48 a 72 horas</strong> páginas web rápidas con la identidad exacta de tu marca, catálogos con reserva directa a WhatsApp y optimización en Google Maps.
         </p>
       </div>
       <a href="https://wa.me/56932171655?text=Hola%20Yastin%2C%20me%20interesa%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio."
          target="_blank" rel="noopener noreferrer"
-         class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition shadow-lg">
+         class="theme-btn-primary font-extrabold text-sm px-6 py-3.5 whitespace-nowrap">
         Cotizar por WhatsApp →
       </a>
     </div>
   </section>
 
-  <!-- Contacto / Footer -->
-  <footer id="contacto" class="border-t border-zinc-900 py-12">
-    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400">
-      <p>🦊 <strong class="text-zinc-200">Yastin Villarroel Cancino</strong> · Santiago / Valparaíso, Chile</p>
+  <!-- Footer -->
+  <footer id="contacto" class="theme-divider py-12">
+    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm theme-muted">
+      <p>🦊 <strong>Yastin Villarroel Cancino</strong> · Santiago / Valparaíso, Chile</p>
       <div class="flex flex-wrap items-center gap-5">
-        <a href="mailto:yastinvillarroel2005@gmail.com" class="hover:text-white transition">Email</a>
-        <a href="https://www.linkedin.com/in/yastin-villarroel-cancino/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
-        <a href="https://github.com/Yastin-Can" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
-        <a href="https://wa.me/56932171655" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">WhatsApp</a>
+        <a href="mailto:yastinvillarroel2005@gmail.com" class="hover:opacity-80 transition">Email</a>
+        <a href="https://www.linkedin.com/in/yastin-villarroel-cancino/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition">LinkedIn</a>
+        <a href="https://github.com/Yastin-Can" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition">GitHub</a>
+        <a href="https://wa.me/56932171655" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition">WhatsApp</a>
       </div>
     </div>
   </footer>
 
+  <script>
+    (function initThemeSwitcher() {
+      const CAPTIONS = {
+        minimal: 'Minimalismo limpio y funcional (estilo startup / producto)',
+        elegante: 'Editorial oscuro en oro y serif (estilo marcas premium)',
+        gamer: 'Cyber / neón con grilla y brillo interactivo',
+        pixel: 'Retro 8-bit RPG con sombras duras y tipografía pixel'
+      };
+      const root = document.documentElement;
+      const caption = document.getElementById('theme-caption');
+      const buttons = document.querySelectorAll('[data-set-theme]');
+
+      function applyTheme(name) {
+        const theme = CAPTIONS[name] ? name : 'minimal';
+        root.setAttribute('data-theme', theme);
+        caption.textContent = CAPTIONS[theme];
+        buttons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.setTheme === theme);
+        });
+        try { localStorage.setItem('yastin_portfolio_theme', theme); } catch {}
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+      });
+
+      const saved = (() => { try { return localStorage.getItem('yastin_portfolio_theme'); } catch { return null; } })();
+      applyTheme(saved || 'minimal');
+    })();
+  </script>
 </body>
 </html>
