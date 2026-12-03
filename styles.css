@@ -189,8 +189,14 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 84px 48px 92px;
-    overflow-y: auto;
+    padding: 76px 56px 82px;
+    overflow: hidden;
+  }
+
+  .browser-shot img {
+    max-height: 220px;
+    object-fit: cover;
+    object-position: top;
   }
 }
 

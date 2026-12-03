@@ -118,28 +118,24 @@
     });
   });
 
-  viewport.addEventListener(
+  window.addEventListener(
     'wheel',
     (e) => {
       if (!isDesktop()) return;
       if (wheelOverlay.classList.contains('open') || lightbox.classList.contains('open')) return;
 
-      // Permitir scroll interno solo si una escena tiene overflow vertical activo y no llegó al borde
       const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       e.preventDefault();
-      targetScrollX = Math.max(0, Math.min(maxScrollX(), targetScrollX + delta * 1.15));
+      targetScrollX = Math.max(0, Math.min(maxScrollX(), targetScrollX + delta * 1.4));
     },
     { passive: false }
   );
 
-  // Sincronizar si el usuario arrastra o usa trackpad directo
-  viewport.addEventListener('scroll', () => {
-    if (!isDesktop()) return;
-    if (Math.abs(viewport.scrollLeft - smoothScrollX) > 40) {
-      targetScrollX = viewport.scrollLeft;
-      smoothScrollX = viewport.scrollLeft;
-    }
-  });
+  // Botones laterales prev/next
+  const prevBtn = document.getElementById('scene-prev');
+  const nextBtn = document.getElementById('scene-next');
+  if (prevBtn) prevBtn.addEventListener('click', () => goToScene(lastSceneIdx - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goToScene(lastSceneIdx + 1));
 
   function updateProgressUI(progress, velocity) {
     const clamped = Math.max(0, Math.min(1, progress));
@@ -163,6 +159,8 @@
     navLinks.forEach((l) => {
       l.classList.toggle('active', Number(l.dataset.goto) === activeIdx);
     });
+    if (prevBtn) prevBtn.style.opacity = activeIdx === 0 ? '0.25' : '1';
+    if (nextBtn) nextBtn.style.opacity = activeIdx === scenes.length - 1 ? '0.25' : '1';
   }
 
   function animateLoop() {
