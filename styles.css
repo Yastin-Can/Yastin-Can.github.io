@@ -1,0 +1,460 @@
+/* ==========================================================================
+   YASTIN VILLARROEL — PORTAFOLIO MULTI-UNIVERSO (4 ESTILOS EN VIVO)
+   minimal | elegante | gamer | pixel (cozy indie-pixel sin bordes 90°)
+   ========================================================================== */
+
+:root,
+[data-theme="minimal"] {
+  --bg: #f8f8f6;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f0f0ec;
+  --bg-nav: rgba(248, 248, 246, 0.78);
+  --text: #111111;
+  --text-muted: #5c5c63;
+  --accent: #d94e1f;
+  --accent-soft: rgba(217, 78, 31, 0.1);
+  --accent-fg: #ffffff;
+  --border: rgba(17, 17, 17, 0.1);
+  --border-strong: rgba(17, 17, 17, 0.22);
+  --spotlight: rgba(217, 78, 31, 0.08);
+  --radius-card: 20px;
+  --radius-btn: 999px;
+  --radius-media: 12px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.03);
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+}
+
+[data-theme="elegante"] {
+  --bg: #090807;
+  --bg-elevated: #12100e;
+  --bg-subtle: #1a1714;
+  --bg-nav: rgba(9, 8, 7, 0.8);
+  --text: #f4efe6;
+  --text-muted: #9e9589;
+  --accent: #d4af37;
+  --accent-soft: rgba(212, 175, 55, 0.12);
+  --accent-fg: #090807;
+  --border: rgba(212, 175, 55, 0.2);
+  --border-strong: rgba(212, 175, 55, 0.45);
+  --spotlight: rgba(212, 175, 55, 0.11);
+  --radius-card: 16px;
+  --radius-btn: 999px;
+  --radius-media: 10px;
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --display-weight: 600;
+  --display-tracking: -0.015em;
+}
+
+[data-theme="gamer"] {
+  --bg: #050712;
+  --bg-elevated: #0b1024;
+  --bg-subtle: #111834;
+  --bg-nav: rgba(5, 7, 18, 0.82);
+  --text: #eef2ff;
+  --text-muted: #8b9bb8;
+  --accent: #00f5d4;
+  --accent-soft: rgba(0, 245, 212, 0.12);
+  --accent-fg: #050712;
+  --border: rgba(0, 245, 212, 0.24);
+  --border-strong: rgba(0, 245, 212, 0.6);
+  --spotlight: rgba(0, 245, 212, 0.14);
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --radius-media: 10px;
+  --shadow-card: 0 0 28px rgba(0, 245, 212, 0.08), inset 0 0 0 1px rgba(139, 92, 246, 0.14);
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --display-weight: 700;
+  --display-tracking: -0.01em;
+}
+
+[data-theme="pixel"] {
+  --bg: #16162a;
+  --bg-elevated: #20203a;
+  --bg-subtle: #2a2a4a;
+  --bg-nav: rgba(22, 22, 42, 0.9);
+  --text: #faf6eb;
+  --text-muted: #b0b6e0;
+  --accent: #ff9f1c;
+  --accent-soft: rgba(255, 159, 28, 0.16);
+  --accent-fg: #16162a;
+  --border: rgba(250, 246, 235, 0.26);
+  --border-strong: #ff9f1c;
+  --spotlight: rgba(255, 159, 28, 0.12);
+  /* Cozy indie-pixel: esquinas suaves, nunca rectas 90° */
+  --radius-card: 12px;
+  --radius-btn: 10px;
+  --radius-media: 10px;
+  --shadow-card: 0 6px 0 rgba(9, 9, 20, 0.85), 0 0 0 2px rgba(250, 246, 235, 0.14);
+  --font-body: 'Space Mono', monospace;
+  --font-display: 'Silkscreen', monospace;
+  --font-mono: 'Space Mono', monospace;
+  --display-weight: 700;
+  --display-tracking: -0.03em;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Texturas ambientales por universo */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.4s ease;
+}
+
+[data-theme="minimal"] .ambient-layer {
+  background: radial-gradient(circle at 80% -10%, rgba(217, 78, 31, 0.06), transparent 45%);
+}
+
+[data-theme="elegante"] .ambient-layer {
+  background:
+    radial-gradient(circle at 18% 0%, rgba(212, 175, 55, 0.1), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.06), transparent 40%);
+}
+
+[data-theme="gamer"] .ambient-layer {
+  background-image:
+    linear-gradient(rgba(0, 245, 212, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+[data-theme="pixel"] .ambient-layer {
+  background-image: radial-gradient(rgba(255, 159, 28, 0.12) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+/* Grano cinematográfico sutil para modo Elegante */
+[data-theme="elegante"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main, header, footer {
+  position: relative;
+  z-index: 2;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+[data-theme="minimal"] .hero-title {
+  font-size: clamp(2.8rem, 6.2vw, 4.7rem);
+  line-height: 1.02;
+}
+
+[data-theme="elegante"] .hero-title {
+  font-size: clamp(2.5rem, 5.4vw, 4.2rem);
+  line-height: 1.08;
+}
+
+[data-theme="gamer"] .hero-title {
+  font-size: clamp(2rem, 4.3vw, 3.25rem);
+  line-height: 1.15;
+}
+
+[data-theme="pixel"] .hero-title {
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+  line-height: 1.25;
+}
+
+[data-theme="elegante"] .accent-word,
+[data-theme="minimal"] .accent-word {
+  font-style: italic;
+}
+
+/* Navbar flotante tipo glass pill */
+.nav-pill {
+  background: var(--bg-nav);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="pixel"] .nav-pill {
+  border-radius: 14px;
+  border-width: 2px;
+  box-shadow: 0 4px 0 rgba(9, 9, 20, 0.8);
+}
+
+/* Tarjetas con spotlight reactivo al cursor */
+.studio-card {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.studio-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 65%);
+}
+
+.studio-card:hover::before {
+  opacity: 1;
+}
+
+.studio-card:hover {
+  border-color: var(--border-strong);
+}
+
+[data-theme="pixel"] .studio-card {
+  border-width: 2px;
+}
+
+[data-theme="pixel"] .studio-card:hover {
+  transform: translateY(-2px);
+}
+
+[data-theme="gamer"] .studio-card:hover {
+  box-shadow: 0 0 32px rgba(0, 245, 212, 0.14), inset 0 0 0 1px rgba(0, 245, 212, 0.28);
+}
+
+/* Colores utilitarios */
+.t-muted { color: var(--text-muted); }
+.t-accent { color: var(--accent); }
+.t-border { border-color: var(--border); }
+.t-subtle { background-color: var(--bg-subtle); }
+
+/* Botones */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+[data-theme="gamer"] .btn-primary {
+  box-shadow: 0 0 22px rgba(0, 245, 212, 0.35);
+}
+
+[data-theme="pixel"] .btn-primary {
+  box-shadow: 0 4px 0 rgba(9, 9, 20, 0.85);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  font-weight: 500;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Selector de universos */
+.theme-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+[data-theme="pixel"] .theme-pill-btn {
+  border-radius: 8px;
+}
+
+.theme-pill-btn:hover {
+  color: var(--text);
+  background: var(--bg-subtle);
+}
+
+.theme-pill-btn.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 700;
+}
+
+/* Mockup de navegador alrededor de capturas */
+.browser-frame {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.browser-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.browser-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.browser-shot {
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.browser-shot img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.browser-shot:hover img {
+  transform: scale(1.025);
+}
+
+.shot-zoom-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(9, 9, 11, 0.78);
+  color: #fff;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.browser-shot:hover .shot-zoom-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Emblema Zorro: normal vs pixel-art */
+.fox-pixel { display: none; }
+[data-theme="pixel"] .fox-geo { display: none; }
+[data-theme="pixel"] .fox-pixel { display: block; }
+
+/* Detalle HUD exclusivo de modo Gamer */
+.gamer-hud { display: none; }
+[data-theme="gamer"] .gamer-hud { display: inline-flex; }
+
+/* Barras de nivel XP en modo Pixel */
+.pixel-xp-bar { display: none; }
+[data-theme="pixel"] .pixel-xp-bar { display: block; }
+
+/* Animaciones de aparición al scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lightbox modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 5, 8, 0.88);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox img {
+  max-width: min(1180px, 95vw);
+  max-height: 86vh;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+}
