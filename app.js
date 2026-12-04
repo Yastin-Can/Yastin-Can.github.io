@@ -7,7 +7,7 @@
   const THEME_LABELS = {
     minimal: 'minimalista',
     elegante: 'elegante',
-    gamer: 'gamer',
+    gamer: 'cyberpunk',
     pixel: 'pixel'
   };
 
@@ -82,12 +82,12 @@
     }
   });
 
-  // --- SCROLL HORIZONTAL SUAVE ---
-  const isDesktop = () => window.innerWidth >= 960;
+  // --- SCROLL HORIZONTAL SUAVE (alineado a breakpoint lg: 1024px) + SNAP SUAVE ---
+  const isDesktop = () => window.innerWidth >= 1024;
   let targetScrollX = 0;
   let smoothScrollX = 0;
-  let lastPos = 0;
   let lastSceneIdx = 0;
+  let snapTimer = null;
 
   function maxScrollX() {
     return Math.max(1, viewport.scrollWidth - viewport.clientWidth);
@@ -120,14 +120,20 @@
       const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       e.preventDefault();
       targetScrollX = Math.max(0, Math.min(maxScrollX(), targetScrollX + delta * 1.35));
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(() => {
+        if (!isDesktop()) return;
+        const nearest = Math.round(targetScrollX / window.innerWidth);
+        targetScrollX = Math.max(0, Math.min(scenes.length - 1, nearest)) * window.innerWidth;
+      }, 220);
     },
     { passive: false }
   );
 
-  function updateWorld(progress, velocity) {
+  function updateWorld(progress) {
     const clamped = Math.max(0, Math.min(1, progress));
-    if (runner && Math.abs(velocity) > 0.35) {
-      runner.nudgeVelocity(velocity);
+    if (runner && runner.setProgress) {
+      runner.setProgress(clamped);
     }
 
     const activeIdx = Math.round(clamped * (scenes.length - 1));
@@ -147,16 +153,40 @@
         smoothScrollX += diff * 0.12;
         viewport.scrollLeft = smoothScrollX;
       }
-      const velocity = smoothScrollX - lastPos;
-      lastPos = smoothScrollX;
-      updateWorld(smoothScrollX / maxScrollX(), velocity);
+      updateWorld(smoothScrollX / maxScrollX());
     } else {
       const maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const y = window.scrollY;
-      updateWorld(y / maxY, y - lastPos);
-      lastPos = y;
+      updateWorld(y / maxY);
     }
     requestAnimationFrame(animateLoop);
+  }
+
+  // --- COPIAR CORREO EN 1 CLIC ---
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  if (copyEmailBtn) {
+    const emailText = copyEmailBtn.dataset.email || 'yastinvillarroel2005@gmail.com';
+    const labelEl = copyEmailBtn.querySelector('.copy-label');
+    let copyTimer = null;
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailText);
+      } catch {
+        const tmp = document.createElement('textarea');
+        tmp.value = emailText;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      if (labelEl) labelEl.textContent = '¡Copiado!';
+      copyEmailBtn.classList.add('copied');
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        if (labelEl) labelEl.textContent = emailText;
+        copyEmailBtn.classList.remove('copied');
+      }, 2000);
+    });
   }
 
   // --- SPOTLIGHT + LIGHTBOX + TECLADO ---

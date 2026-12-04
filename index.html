@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=17" />
+  <link rel="stylesheet" href="./styles.css?v=19" />
 </head>
 <body class="antialiased">
   <div class="ambient-layer" aria-hidden="true"></div>
@@ -40,7 +40,7 @@
         <a data-goto="0" class="nav-link active">Inicio</a>
         <a data-goto="1" class="nav-link">Proyectos</a>
         <a data-goto="2" class="nav-link">Trayectoria</a>
-        <a data-goto="3" class="nav-link">Servicios</a>
+        <a data-goto="3" class="nav-link">Contacto</a>
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -83,11 +83,11 @@
           </div>
 
           <h1 class="font-display hero-title max-w-4xl">
-            Yastin Villarroel Cancino — <span class="t-accent accent-word">Frontend &amp; Full-Stack</span> con foco en producto e IA.
+            <span class="t-accent accent-word">Frontend &amp; Full-Stack</span> enfocado en producto e IA.
           </h1>
 
           <p class="mt-5 text-sm sm:text-base t-muted max-w-2xl leading-relaxed">
-            Estudiante de Ingeniería en Informática (PUCV) y Técnico en Programación. Construyo interfaces rápidas en <strong style="color: var(--text);">React + TypeScript</strong>, integraciones de APIs y soluciones backend con <strong style="color: var(--text);">Python (Django / FastAPI)</strong>. Desliza para recorrer el sitio o gira el horizonte inferior para cambiar de estética.
+            Estudiante de Ingeniería Informática (PUCV). Desarrollo interfaces rápidas en <strong style="color: var(--text);">React + TypeScript</strong> y backends con <strong style="color: var(--text);">Python (Django / FastAPI)</strong>.
           </p>
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
@@ -134,10 +134,9 @@
               <p class="text-xs font-mono-tech uppercase tracking-widest t-accent">01 / Trabajo Propio · +1 año en productos reales</p>
               <h2 class="font-display text-3xl sm:text-4xl mt-1">Proyectos</h2>
             </div>
-            <span class="text-xs t-muted hidden sm:inline">Clic en cualquier imagen para ampliar</span>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- Card Brotal -->
             <article class="studio-card p-5 flex flex-col justify-between">
               <div>
@@ -158,7 +157,7 @@
                   <span class="text-[10px] font-mono-tech uppercase px-2.5 py-0.5 rounded-full border t-border t-accent">Open Source · IA</span>
                 </div>
                 <p class="text-xs sm:text-sm t-muted mt-2 leading-relaxed">
-                  Motor <em>local-first</em> de estudio activo: convierte apuntes en árboles interactivos con evaluación a ciegas, <em>Code Lab</em>, voz neural (<code>edge-tts</code>) y pool multi-IA gratuito (Groq, Gemini Free y Ollama).
+                  App <em>local-first</em> de estudio activo: transforma apuntes en árboles interactivos con evaluación a ciegas, <em>Code Lab</em> y pool multi-IA (Groq, Gemini y Ollama).
                 </p>
 
                 <div class="mt-4 flex flex-wrap gap-1.5">
@@ -200,7 +199,7 @@
                   <span class="text-[10px] font-mono-tech uppercase px-2.5 py-0.5 rounded-full border t-border t-accent">Producto · Mapas</span>
                 </div>
                 <p class="text-xs sm:text-sm t-muted mt-2 leading-relaxed">
-                  Perfiles web con identidad propia y mapa interactivo para descubrir barberos según tipo de cabello y estilo. Incluye comparador <em>Antes / Después</em> y validación en terreno en Valparaíso y Quilpué.
+                  Perfiles web y mapa interactivo para encontrar barberos por estilo y tipo de cabello, con comparador <em>Antes / Después</em> validado en terreno en Valparaíso y Quilpué.
                 </p>
 
                 <div class="mt-4 flex flex-wrap gap-1.5">
@@ -328,66 +327,62 @@
         </div>
       </section>
 
-      <!-- ESCENA 3: SERVICIOS & CONTACTO -->
+      <!-- ESCENA 3: CONTACTO -->
       <section class="scene">
         <div class="max-w-5xl w-full mx-auto">
-          <div class="mb-4">
-            <p class="text-xs font-mono-tech uppercase tracking-widest t-accent">03 / Servicios &amp; Contacto</p>
-            <h2 class="font-display text-3xl sm:text-4xl mt-1">¿Construimos algo memorable juntos?</h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-3.5">
-            <div class="studio-card p-5">
-              <span class="text-[11px] font-mono-tech uppercase t-accent">Equipos de Ingeniería</span>
-              <h3 class="font-display text-xl mt-1">Frontend / Full-Stack Junior</h3>
-              <p class="text-xs sm:text-sm t-muted mt-1.5 leading-relaxed">
-                Disponible presencial, híbrido o remoto para sumarme a equipos con <strong style="color: var(--text);">React, TypeScript y Python (Django / FastAPI)</strong>.
+          <div class="studio-card p-6 sm:p-10 space-y-6">
+            <div class="space-y-3">
+              <p class="text-xs font-mono-tech uppercase tracking-widest t-accent">03 / Contacto</p>
+              <h2 class="font-display text-3xl sm:text-5xl">¿Trabajamos juntos?</h2>
+              <p class="text-sm sm:text-base t-muted max-w-xl leading-relaxed">
+                Disponible presencial, híbrido o remoto desde Santiago y Valparaíso.
               </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="tech-pill"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Equipos Frontend / Full-Stack</span>
+                <span class="tech-pill"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent);"></span>Webs a medida en 48–72 h</span>
+              </div>
             </div>
-            <div class="studio-card p-5">
-              <span class="text-[11px] font-mono-tech uppercase t-accent">Negocios Locales · 48–72 h</span>
-              <h3 class="font-display text-xl mt-1">Sitios Web a Medida</h3>
-              <p class="text-xs sm:text-sm t-muted mt-1.5 leading-relaxed">
-                Landing pages y sitios rápidos con identidad propia, botón directo a <strong style="color: var(--text);">WhatsApp y Google Maps</strong> en Santiago y Valparaíso.
-              </p>
-            </div>
-          </div>
 
-          <div class="studio-card p-6 sm:p-7 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-              <p class="font-display text-xl sm:text-2xl">Conversemos directo</p>
-              <p class="text-xs font-mono-tech t-muted">yastinvillarroel2005@gmail.com · +56 9 3217 1655</p>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
               <a href="https://wa.me/56932171655?text=Hola%20Yastin%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
                  target="_blank" rel="noopener noreferrer"
-                 class="btn-primary text-xs sm:text-sm px-4 py-2.5">
+                 class="btn-primary text-xs sm:text-sm px-4 py-3">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                 <span>WhatsApp</span>
               </a>
               <a href="mailto:yastinvillarroel2005@gmail.com"
                  title="yastinvillarroel2005@gmail.com"
-                 class="btn-ghost text-xs sm:text-sm px-4 py-2.5">
+                 class="btn-ghost text-xs sm:text-sm px-4 py-3">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 <span>Correo</span>
               </a>
               <a href="https://www.linkedin.com/in/yastin-villarroel-cancino/"
                  target="_blank" rel="noopener noreferrer"
-                 class="btn-ghost text-xs sm:text-sm px-4 py-2.5">
+                 class="btn-ghost text-xs sm:text-sm px-4 py-3">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
                 <span>LinkedIn</span>
               </a>
               <a href="https://github.com/Yastin-Can"
                  target="_blank" rel="noopener noreferrer"
-                 class="btn-ghost text-xs sm:text-sm px-4 py-2.5">
+                 class="btn-ghost text-xs sm:text-sm px-4 py-3">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                 <span>GitHub</span>
               </a>
             </div>
+
+            <div class="pt-4 border-t t-border flex flex-wrap items-center justify-between gap-2 text-xs t-muted">
+              <button id="copy-email-btn" type="button" data-email="yastinvillarroel2005@gmail.com"
+                      class="inline-flex items-center gap-2 font-mono-tech text-xs t-muted hover:t-accent bg-transparent border-0 p-0 cursor-pointer transition-colors"
+                      title="Copiar correo al portapapeles">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span class="copy-label">yastinvillarroel2005@gmail.com</span>
+              </button>
+              <span class="font-mono-tech">+56 9 3217 1655</span>
+            </div>
           </div>
 
           <div class="mt-4 flex items-center justify-between text-xs t-muted px-1">
-            <span>Yastin Villarroel Cancino · Santiago / Valparaíso, Chile</span>
+            <span>Santiago / Valparaíso, Chile</span>
             <button data-goto="0" class="btn-ghost text-xs px-3 py-1.5">← Volver al inicio</button>
           </div>
         </div>
@@ -442,7 +437,7 @@
     </div>
   </div>
 
-  <script src="./fox-runner.js?v=16"></script>
-  <script src="./app.js?v=16"></script>
+  <script src="./fox-runner.js?v=19"></script>
+  <script src="./app.js?v=19"></script>
 </body>
 </html>

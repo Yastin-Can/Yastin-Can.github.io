@@ -350,8 +350,26 @@
     let theme = 'minimal';
     let mode = 'light';
     let facing = 1;
-    let scrollBoost = 0;
-    let dashOffset = 0;
+
+    // Mapa determinista acoplado al scroll (4 paradas en 0, 800, 1600, 2400)
+    const WORLD_SPAN = 2400;
+    let worldX = 0;
+    let targetWorldX = 0;
+    let isMoving = false;
+    let idleTime = 0;
+
+    // 6 obstáculos fijos ubicados ENTRE escenas (zonas seguras en 0, 800, 1600, 2400)
+    const MAP_OBSTACLES = [
+      { worldX: 280, variant: 0 },
+      { worldX: 520, variant: 1 },
+      { worldX: 1080, variant: 2 },
+      { worldX: 1320, variant: 0 },
+      { worldX: 1880, variant: 1 },
+      { worldX: 2120, variant: 2 }
+    ].map((item) => ({
+      ...item,
+      sprite: PIXEL_OBSTACLES[item.variant]
+    }));
 
     // Dimensiones unificadas 1:1 entre zorro ilustrado (96x64) y zorro pixel (48x32 * 2 = 96x64)
     const FOX_X = 410;
@@ -366,9 +384,7 @@
     let runFrameAcc = 0;
     let pixelTransition = null; // Solo activo al entrar o salir de 'pixel'
 
-    const obstacles = [];
     const particles = [];
-    let spawnDist = 140;
 
     function getPalette(forTheme = theme, forMode = mode) {
       const tPal = PALETTES[forTheme] || PALETTES.minimal;
@@ -402,7 +418,7 @@
     const spriteSheets = {};
     ['minimal', 'elegante', 'gamer'].forEach((name) => {
       const img = new Image();
-      img.src = `./assets/fox-run-${name}.png?v=14`;
+      img.src = `./assets/fox-run-${name}.png?v=19`;
       spriteSheets[name] = img;
     });
 
@@ -466,16 +482,97 @@
       ctx.restore();
     }
 
-    function spawnObstacle(fromLeft = false) {
-      const variant = Math.floor(Math.random() * PIXEL_OBSTACLES.length);
-      const sprite = PIXEL_OBSTACLES[variant];
-      obstacles.push({
-        x: fromLeft ? 48 : CANVAS_W - 48,
-        sprite,
-        variant,
-        w: sprite[0].length * OBS_SCALE,
-        h: sprite.length * OBS_SCALE
-      });
+    // Textura sutil sobre la curva del arco acorde a cada estilo (acoplada a worldX)
+    function drawTerrainAccent(pal) {
+      const spacing = theme === 'pixel' ? 28 : 56;
+      const offset = ((worldX % spacing) + spacing) % spacing;
+      ctx.save();
+      for (let x = 24 - offset; x < CANVAS_W - 24; x += spacing) {
+        if (x < 22 || x > CANVAS_W - 22) continue;
+        const y = arcYAt(x);
+        const ang = arcAngleAt(x);
+        ctx.save();
+        ctx.translate(x, y + 1);
+        ctx.rotate(ang);
+
+        if (theme === 'pixel') {
+          ctx.fillStyle = pal.obs['1'];
+          ctx.fillRect(-5, -2, 10, 3);
+          ctx.fillStyle = pal.obs['2'];
+          ctx.fillRect(-3, -3, 6, 2);
+        } else if (theme === 'gamer') {
+          ctx.fillStyle = pal.obs['2'];
+          ctx.globalAlpha = 0.8;
+          if (mode === 'dark') {
+            ctx.shadowColor = pal.obs['2'];
+            ctx.shadowBlur = 6;
+          }
+          ctx.fillRect(-4, -1.5, 8, 2.5);
+        } else if (theme === 'elegante') {
+          ctx.fillStyle = pal.obs['2'];
+          ctx.globalAlpha = 0.75;
+          ctx.beginPath();
+          ctx.moveTo(0, -3.5);
+          ctx.lineTo(3.5, 0);
+          ctx.lineTo(0, 3.5);
+          ctx.lineTo(-3.5, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.fillStyle = pal.obs['2'];
+          ctx.globalAlpha = 0.45;
+          ctx.beginPath();
+          ctx.roundRect(-4, -1.5, 8, 2.5, 1.5);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // Micro-guiño sutil y distinto por estilo cuando el zorro está en reposo (sin distraer)
+    function drawIdleDetail(pal, groundY, now) {
+      const t = now * 0.0022;
+      ctx.save();
+      if (theme === 'elegante') {
+        // Pequeño destello dorado suave flotando cerca de la cabeza
+        const sx = FOX_X + facing * 34;
+        const sy = groundY - 46 + Math.sin(t) * 2.5;
+        const alpha = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.4));
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = pal.obs['2'];
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - 4.5);
+        ctx.quadraticCurveTo(sx, sy, sx + 4.5, sy);
+        ctx.quadraticCurveTo(sx, sy, sx, sy + 4.5);
+        ctx.quadraticCurveTo(sx, sy, sx - 4.5, sy);
+        ctx.quadraticCurveTo(sx, sy, sx, sy - 4.5);
+        ctx.fill();
+      } else if (theme === 'gamer') {
+        // Pulso holográfico muy sutil en el suelo bajo el zorro
+        const pulse = 0.5 + 0.5 * Math.sin(t * 2);
+        ctx.strokeStyle = pal.obs['2'];
+        ctx.globalAlpha = 0.18 + 0.22 * pulse;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(FOX_X, groundY - 1, 28 + pulse * 6, 3.5 + pulse * 1.2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (theme === 'pixel' && idleTime > 180) {
+        // Diminuta 'z' 8-bit flotando suave tras unos segundos de calma
+        const zx = Math.round(FOX_X + facing * 28);
+        const zy = Math.round(groundY - 56 - ((t * 5) % 10));
+        const alpha = 1 - ((t * 5) % 10) / 10;
+        ctx.globalAlpha = alpha * 0.85;
+        ctx.fillStyle = pal.obs['2'];
+        // Letra 'z' pixelada 5x5 (escala 2px)
+        const z = ['1111', '..1.', '.1..', '1111'];
+        for (let r = 0; r < z.length; r++) {
+          for (let c = 0; c < z[r].length; c++) {
+            if (z[r][c] === '1') ctx.fillRect(zx + c * 2, zy + r * 2, 2, 2);
+          }
+        }
+      }
+      ctx.restore();
     }
 
     function triggerJump(strong = false) {
@@ -571,55 +668,55 @@
 
       const pal = getPalette();
 
-      // Velocidad base suave + impulso del scroll horizontal
-      const baseSpeed = reduced ? 0 : (theme === 'gamer' ? 2.15 : 1.55);
-      const totalSpeed = baseSpeed + Math.abs(scrollBoost);
-      const moveDir = Math.abs(scrollBoost) > 0.35 ? Math.sign(scrollBoost) : facing;
-      if (Math.abs(scrollBoost) > 0.35) facing = moveDir;
-      scrollBoost *= Math.pow(0.86, dt);
+      // Desplazamiento determinista del mapa acoplado al scroll del usuario
+      const prevWorldX = worldX;
+      const diffWorld = targetWorldX - worldX;
+      if (Math.abs(diffWorld) > 0.15) {
+        worldX += diffWorld * Math.min(1, 0.28 * dt);
+      } else {
+        worldX = targetWorldX;
+      }
+      const deltaWorld = worldX - prevWorldX;
+      const speed = Math.abs(deltaWorld) / Math.max(0.25, dt);
 
-      if (!reduced) {
-        dashOffset += moveDir * totalSpeed * 0.65 * dt;
-        if (arcTrack) arcTrack.style.strokeDashoffset = `${dashOffset}px`;
+      if (!reduced && speed > 0.35) {
+        isMoving = true;
+        idleTime = 0;
+        facing = deltaWorld >= 0 ? 1 : -1;
+        runFrameAcc = (runFrameAcc + Math.min(0.55, 0.12 + speed * 0.042) * dt) % SHEET_FRAME_COUNT;
+        if (!isJumping && Math.random() < 0.16 * dt) {
+          spawnParticles(FOX_X - facing * 22, arcYAt(FOX_X) - 3, 1, false);
+        }
+      } else {
+        isMoving = false;
+        idleTime += dt;
       }
 
-      if (!reduced) {
-        spawnDist -= totalSpeed * dt;
-        if (spawnDist <= 0 && obstacles.length < 3) {
-          spawnObstacle(moveDir < 0);
-          spawnDist = 230 + Math.random() * 170;
-        }
+      if (arcTrack) {
+        arcTrack.style.strokeDashoffset = `${worldX * 0.65}px`;
+      }
 
-        for (let i = obstacles.length - 1; i >= 0; i--) {
-          const ob = obstacles[i];
-          ob.x -= moveDir * totalSpeed * dt;
-
-          const distAhead = (ob.x - FOX_X) * moveDir;
-          if (!isJumping && distAhead > 28 && distAhead < 68) {
+      // Detección de obstáculos fijos del mapa al desplazarse (nunca en las paradas)
+      if (!reduced && isMoving && !isJumping) {
+        for (const ob of MAP_OBSTACLES) {
+          const screenX = FOX_X + (ob.worldX - worldX);
+          const distAhead = (screenX - FOX_X) * facing;
+          if (distAhead > 24 && distAhead < 78) {
             triggerJump(false);
-          }
-
-          if (ob.x < 24 || ob.x > CANVAS_W - 24) {
-            obstacles.splice(i, 1);
+            break;
           }
         }
       }
 
+      // La gravedad siempre completa el aterrizaje aunque el usuario frene el scroll a mitad de salto
       if (isJumping) {
         foxJumpY += foxVy * dt;
-        foxVy += 0.44 * dt;
+        foxVy += 0.46 * dt;
         if (foxJumpY >= 0) {
           foxJumpY = 0;
           foxVy = 0;
           isJumping = false;
           spawnParticles(FOX_X, arcYAt(FOX_X) - 2, 4, false);
-        }
-      }
-
-      if (!reduced) {
-        runFrameAcc = (runFrameAcc + (0.14 + totalSpeed * 0.045) * dt) % SHEET_FRAME_COUNT;
-        if (!isJumping && Math.random() < 0.14 * dt) {
-          spawnParticles(FOX_X - facing * 22, arcYAt(FOX_X) - 3, 1, false);
         }
       }
 
@@ -638,12 +735,17 @@
       ctx.imageSmoothingEnabled = !isPixelTheme;
       if (!isPixelTheme) ctx.imageSmoothingQuality = 'high';
 
-      // 1. Obstáculos
-      for (const ob of obstacles) {
-        const oy = arcYAt(ob.x);
-        const ang = arcAngleAt(ob.x);
+      // 0. Acabado sutil del terreno sobre el arco
+      drawTerrainAccent(pal);
+
+      // 1. Obstáculos fijos del mapa (persisten y solo cambian de apariencia al cambiar de estilo)
+      for (const ob of MAP_OBSTACLES) {
+        const screenX = FOX_X + (ob.worldX - worldX);
+        if (screenX < 24 || screenX > CANVAS_W - 24) continue;
+        const oy = arcYAt(screenX);
+        const ang = arcAngleAt(screenX);
         ctx.save();
-        ctx.translate(ob.x, oy - 1);
+        ctx.translate(screenX, oy - 1);
         ctx.rotate(ang);
         if (isPixelTheme) {
           drawPixelMatrix(ob.sprite, pal.obs, 0, 0, OBS_SCALE, false, false);
@@ -675,22 +777,26 @@
       }
       ctx.globalAlpha = 1;
 
-      // 4. Zorro (misma pose e índice de frame en ambos modos para transición 1:1)
+      // 4. Zorro (en reposo: pose idle tranquila + respiración 1px; al desplazarse: galope + salto)
       let frameIdx;
       let tilt = 0;
+      let idleBreathY = 0;
       if (reduced) {
         frameIdx = 0;
       } else if (isJumping) {
         frameIdx = foxVy < 0.6 ? 4 : 0;
         tilt = foxVy < 0.6 ? -0.14 : 0.08;
-      } else {
+      } else if (isMoving) {
         frameIdx = Math.floor(runFrameAcc) % SHEET_FRAME_COUNT;
+      } else {
+        frameIdx = 0;
+        idleBreathY = Math.sin(now * 0.0028) * 1.1;
       }
 
       const sheet = !isPixelTheme ? spriteSheets[theme] : null;
       if (!isPixelTheme && sheet && sheet.complete && sheet.naturalWidth > 0) {
         ctx.save();
-        ctx.translate(FOX_X, groundY + foxJumpY + 3);
+        ctx.translate(FOX_X, groundY + foxJumpY + idleBreathY + 3);
         if (facing < 0) ctx.scale(-1, 1);
         if (tilt !== 0) ctx.rotate(tilt);
 
@@ -722,11 +828,16 @@
           pFrame,
           pixelColors,
           FOX_X,
-          Math.round(groundY + foxJumpY + 3),
+          Math.round(groundY + foxJumpY + Math.round(idleBreathY) + 3),
           PIXEL_FOX_SCALE,
           facing < 0,
           true
         );
+      }
+
+      // 5. Micro-guiño en reposo según estilo
+      if (!isMoving && !isJumping && !reduced && idleTime > 20) {
+        drawIdleDetail(pal, groundY, now);
       }
 
       requestAnimationFrame(tick);
@@ -749,21 +860,10 @@
           return;
         }
 
-        // Si ya había una transición en curso y el usuario vuelve al tema actual
-        if (pixelTransition && pixelTransition.phase === 'out' && targetTheme === theme) {
-          pixelTransition = null;
-          mode = targetMode;
-          return;
-        }
+        const involvesPixel = theme === 'pixel' || targetTheme === 'pixel';
 
-        const effectiveCurrent = (pixelTransition && pixelTransition.phase === 'out')
-          ? theme
-          : theme;
-        const involvesPixel = effectiveCurrent === 'pixel' || targetTheme === 'pixel';
-
-        // NO reiniciar obstacles ni spawnDist: el terreno continúa intacto y cada objeto
-        // en pantalla cambia su apariencia en su misma posición (x, variant).
-        // SOLO animar desintegración/armado por píxeles cuando entramos a 'pixel' o salimos de 'pixel'
+        // El mapa determinista y sus obstáculos nunca se reinician al cambiar de estilo.
+        // SOLO animar desintegración/armado por píxeles cuando entramos a 'pixel' o salimos de 'pixel'.
         if (involvesPixel && !reduced) {
           pixelTransition = {
             phase: 'out',
@@ -773,15 +873,15 @@
           };
           triggerPixelBurst(targetMode);
         } else {
-          // Entre minimal, elegante y gamer cambia limpio sin efecto pixel
           pixelTransition = null;
           theme = targetTheme;
           mode = targetMode;
         }
       },
-      nudgeVelocity(v) {
-        if (Number.isFinite(v) && Math.abs(v) > 0.3) {
-          scrollBoost = Math.max(-7, Math.min(7, v * 0.28));
+      setProgress(progress) {
+        if (Number.isFinite(progress)) {
+          const clamped = Math.max(0, Math.min(1, progress));
+          targetWorldX = clamped * WORLD_SPAN;
         }
       },
       triggerJump

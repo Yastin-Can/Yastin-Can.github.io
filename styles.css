@@ -250,9 +250,9 @@ html, body {
 }
 
 /* ==========================================================================
-   NAVEGACIÓN HORIZONTAL (Desktop >= 960px) + Vertical en Móvil
+   NAVEGACIÓN HORIZONTAL (Desktop >= 1024px) + Vertical en Tablet/Móvil
    ========================================================================== */
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   html, body { height: 100%; overflow: hidden; }
 
   .horizontal-viewport {
@@ -298,7 +298,7 @@ html, body {
   }
 }
 
-@media (max-width: 959px) {
+@media (max-width: 1023px) {
   html, body { overflow-x: clip; }
   .horizontal-viewport { position: relative; z-index: 2; width: 100%; }
   .horizontal-track { display: flex; flex-direction: column; padding-bottom: 136px; }
@@ -314,6 +314,7 @@ html, body {
 .font-mono-tech { font-family: var(--font-mono); }
 .t-muted { color: var(--text-muted); }
 .t-accent { color: var(--accent); }
+#copy-email-btn:hover, #copy-email-btn.copied { color: var(--accent); }
 .t-border { border-color: var(--border); }
 .t-subtle { background-color: var(--bg-subtle); }
 
@@ -322,7 +323,7 @@ html, body {
 [data-theme="gamer"] .hero-title { font-size: clamp(1.5rem, 3.6vw, 2.85rem); line-height: 1.15; overflow-wrap: break-word; }
 [data-theme="pixel"] .hero-title { font-size: clamp(1.25rem, 3vw, 2.35rem); line-height: 1.28; overflow-wrap: break-word; }
 
-@media (min-width: 960px) and (max-height: 780px) {
+@media (min-width: 1024px) and (max-height: 780px) {
   .scene {
     padding: 88px 64px 120px;
   }
