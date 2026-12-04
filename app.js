@@ -23,8 +23,30 @@
   const horizonSvg = document.getElementById('horizon-svg');
   const prevSceneBtn = document.getElementById('scene-prev');
   const nextSceneBtn = document.getElementById('scene-next');
+  const modeToggleBtn = document.getElementById('mode-toggle');
 
   let themeIndex = 0;
+  let currentMode = 'light';
+
+  function applyMode(mode, persist = true) {
+    currentMode = mode === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-mode', currentMode);
+    if (modeToggleBtn) {
+      const isDark = currentMode === 'dark';
+      modeToggleBtn.setAttribute('aria-pressed', String(isDark));
+      modeToggleBtn.setAttribute('title', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+      modeToggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    }
+    if (persist) {
+      try { localStorage.setItem('yastin_portfolio_mode', currentMode); } catch {}
+    }
+  }
+
+  if (modeToggleBtn) {
+    modeToggleBtn.addEventListener('click', () => {
+      applyMode(currentMode === 'dark' ? 'light' : 'dark', true);
+    });
+  }
 
   function applyThemeByIndex(idx) {
     themeIndex = ((idx % THEME_ORDER.length) + THEME_ORDER.length) % THEME_ORDER.length;
@@ -286,6 +308,20 @@
   const saved = (() => { try { return localStorage.getItem('yastin_portfolio_theme'); } catch { return null; } })();
   const initIdx = THEME_ORDER.indexOf(saved);
   applyThemeByIndex(initIdx >= 0 ? initIdx : 0);
+
+  const savedMode = (() => { try { return localStorage.getItem('yastin_portfolio_mode'); } catch { return null; } })();
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyMode(savedMode === 'light' || savedMode === 'dark' ? savedMode : (prefersDark ? 'dark' : 'light'), false);
+
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSystemModeChange = (e) => {
+      const manual = (() => { try { return localStorage.getItem('yastin_portfolio_mode'); } catch { return null; } })();
+      if (!manual) applyMode(e.matches ? 'dark' : 'light', false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemModeChange);
+  }
+
   requestAnimationFrame(animateLoop);
   requestAnimationFrame(renderPixelFox);
 })();

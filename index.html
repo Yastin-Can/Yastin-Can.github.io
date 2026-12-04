@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="minimal">
+<html lang="es" data-theme="minimal" data-mode="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body class="antialiased">
   <div class="ambient-layer" aria-hidden="true"></div>
@@ -48,6 +48,18 @@
           <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
           SYS:ONLINE
         </span>
+        <button id="mode-toggle" type="button" class="mode-toggle" aria-label="Cambiar modo claro u oscuro" title="Cambiar modo claro / oscuro">
+          <svg class="icon-sun w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/><path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
         <a href="https://wa.me/56932171655?text=Hola%20Yastin%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
            target="_blank" rel="noopener noreferrer"
            class="btn-primary text-xs px-4 py-2">
@@ -95,12 +107,12 @@
 
           <div class="mt-9 grid grid-cols-2 md:grid-cols-4 gap-3">
             <div class="studio-card p-4">
-              <p class="font-display text-2xl t-accent">4 meses</p>
-              <p class="text-xs t-muted mt-0.5">Producción en Repartes</p>
+              <p class="font-display text-2xl t-accent">+1.5 años</p>
+              <p class="text-xs t-muted mt-0.5">Construyendo software</p>
             </div>
             <div class="studio-card p-4">
               <p class="font-display text-2xl t-accent">2 productos</p>
-              <p class="text-xs t-muted mt-0.5">Brotal &amp; AuraCut</p>
+              <p class="text-xs t-muted mt-0.5">Brotal &amp; AuraCut (+1 año)</p>
             </div>
             <div class="studio-card p-4">
               <p class="font-display text-2xl t-accent">48–72 h</p>
@@ -119,7 +131,7 @@
         <div class="max-w-5xl w-full mx-auto">
           <div class="flex items-end justify-between mb-5">
             <div>
-              <p class="text-xs font-mono-tech uppercase tracking-widest t-accent">01 / Trabajo Propio</p>
+              <p class="text-xs font-mono-tech uppercase tracking-widest t-accent">01 / Trabajo Propio · +1 año en productos reales</p>
               <h2 class="font-display text-3xl sm:text-4xl mt-1">Proyectos</h2>
             </div>
             <span class="text-xs t-muted hidden sm:inline">Clic en cualquier imagen para ampliar</span>
@@ -217,48 +229,63 @@
       <!-- ESCENA 2: TRAYECTORIA & STACK (CON ÍCONOS SVG) -->
       <section class="scene">
         <div class="max-w-5xl w-full mx-auto">
-          <div class="mb-5">
+          <div class="mb-4">
             <p class="text-xs font-mono-tech uppercase tracking-widest t-accent">02 / Perfil Técnico</p>
             <h2 class="font-display text-3xl sm:text-4xl mt-1">Experiencia, Formación &amp; Stack</h2>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <div class="md:col-span-7 studio-card p-6">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-mono-tech uppercase t-accent">Experiencia Laboral</span>
-                <span class="text-xs font-mono-tech t-muted">Dic 2024 – Mar 2025</span>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+            <div class="md:col-span-7 flex flex-col gap-3">
+              <div class="studio-card p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-mono-tech uppercase t-accent">Experiencia en Equipos · 6 meses</span>
+                  <span class="text-[11px] font-mono-tech t-muted">Dic 2024 – Mar 2025 · 4m</span>
+                </div>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-2 mt-1">
+                  <h3 class="font-display text-xl">Repartes</h3>
+                  <span class="text-[11px] t-muted">Frontend / Full-Stack (Práctica) · Santiago</span>
+                </div>
+                <ul class="mt-2 space-y-1 text-xs t-muted leading-snug">
+                  <li>• Interfaces en <strong style="color: var(--text);">React + TypeScript</strong> con complejidad progresiva en producción.</li>
+                  <li>• Audios adaptando librería open-source con <strong style="color: var(--text);">WaliAPI</strong> y apoyo backend en <strong style="color: var(--text);">Python (Django)</strong>.</li>
+                </ul>
               </div>
-              <h3 class="font-display text-2xl mt-1.5">Repartes</h3>
-              <p class="text-xs t-muted">Desarrollador Frontend / Full-Stack (Práctica Profesional) · Santiago</p>
-              <ul class="mt-3.5 space-y-2 text-sm t-muted">
-                <li>• Interfaces en <strong style="color: var(--text);">React + TypeScript</strong> con complejidad progresiva en producción.</li>
-                <li>• Recepción, almacenamiento y envío de audios adaptando librería open-source con <strong style="color: var(--text);">WaliAPI</strong>.</li>
-                <li>• Apoyo backend y bases de datos en <strong style="color: var(--text);">Python (Django)</strong> y Beekeeper Studio.</li>
-              </ul>
+
+              <div class="studio-card p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-xl">Servimatch</h3>
+                  <span class="text-[11px] font-mono-tech t-muted">2 meses · Previo a Repartes</span>
+                </div>
+                <p class="text-[11px] t-muted">Desarrollador Mobile · <strong style="color: var(--text);">Flutter / Dart</strong></p>
+                <p class="mt-1.5 text-xs t-muted leading-snug">
+                  • Pantallas, componentes multiplataforma y flujos de datos en <strong style="color: var(--text);">Flutter y Dart</strong> en equipo antes de iniciar en Repartes.
+                </p>
+              </div>
             </div>
 
-            <div class="md:col-span-5 flex flex-col gap-4">
-              <div class="studio-card p-5">
+            <div class="md:col-span-5 flex flex-col gap-3">
+              <div class="studio-card p-4 flex-1 flex flex-col justify-center">
                 <span class="text-[11px] font-mono-tech t-accent">2025 – Presente</span>
                 <h3 class="font-display text-xl mt-1">PUCV · Ingeniería en Informática</h3>
-                <p class="text-xs t-muted mt-1">Algoritmos, estructuras de datos y desarrollo en Python, C y Java.</p>
+                <p class="text-xs t-muted mt-1 leading-snug">Algoritmos, estructuras de datos y desarrollo en Python, C y Java.</p>
               </div>
-              <div class="studio-card p-5">
+              <div class="studio-card p-4 flex-1 flex flex-col justify-center">
                 <span class="text-[11px] font-mono-tech t-accent">2020 – 2024</span>
                 <h3 class="font-display text-xl mt-1">Colegio Arturo Matte Larraín</h3>
-                <p class="text-xs t-muted mt-1">Técnico de Nivel Medio en Programación · HTML, CSS, JS, Python/Flask y MySQL.</p>
+                <p class="text-xs t-muted mt-1 leading-snug">Técnico de Nivel Medio en Programación · HTML, CSS, JS, Python/Flask y MySQL.</p>
               </div>
             </div>
 
-            <div class="md:col-span-12 studio-card p-5 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="md:col-span-12 studio-card p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <p class="font-semibold text-xs uppercase tracking-wider t-muted mb-2.5">Frontend</p>
+                <p class="font-semibold text-xs uppercase tracking-wider t-muted mb-2.5">Frontend &amp; Mobile</p>
                 <div class="flex flex-wrap gap-1.5">
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="">React</span>
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="">TypeScript</span>
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="">JavaScript</span>
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="">Tailwind</span>
-                  <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" alt="">Vite</span>
+                  <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="">Flutter</span>
+                  <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" alt="">Dart</span>
                 </div>
                 <div class="pixel-xp-bar mt-2.5">
                   <div class="flex justify-between text-[10px] t-muted mb-1"><span>LVL FRONTEND</span><span>85%</span></div>
@@ -301,29 +328,63 @@
 
       <!-- ESCENA 3: SERVICIOS & CONTACTO -->
       <section class="scene">
-        <div class="max-w-4xl w-full mx-auto space-y-5">
-          <div class="studio-card p-8 sm:p-11">
+        <div class="max-w-5xl w-full mx-auto">
+          <div class="mb-4">
             <p class="text-xs font-mono-tech uppercase tracking-widest t-accent">03 / Servicios &amp; Contacto</p>
-            <h2 class="font-display text-3xl sm:text-5xl mt-2 max-w-2xl">
-              ¿Construimos algo memorable juntos?
-            </h2>
-            <p class="text-sm sm:text-base t-muted mt-4 max-w-xl leading-relaxed">
-              Disponible para sumarme a equipos de ingeniería (<strong style="color: var(--text);">Frontend / Full-Stack Junior</strong>) y para entregar en <strong style="color: var(--text);">48–72 horas</strong> sitios web a medida con WhatsApp y Google Maps para negocios locales en Santiago y Valparaíso.
-            </p>
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a href="https://wa.me/56932171655?text=Hola%20Yastin%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
-                 target="_blank" rel="noopener noreferrer"
-                 class="btn-primary text-sm px-6 py-3">
-                <span>Escribir por WhatsApp</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-              <a href="mailto:yastinvillarroel2005@gmail.com" class="btn-ghost text-sm px-5 py-3">yastinvillarroel2005@gmail.com</a>
-              <a href="https://www.linkedin.com/in/yastin-villarroel-cancino/" target="_blank" rel="noopener noreferrer" class="btn-ghost text-sm px-5 py-3">LinkedIn ↗</a>
-              <a href="https://github.com/Yastin-Can" target="_blank" rel="noopener noreferrer" class="btn-ghost text-sm px-5 py-3">GitHub ↗</a>
+            <h2 class="font-display text-3xl sm:text-4xl mt-1">¿Construimos algo memorable juntos?</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-3.5">
+            <div class="studio-card p-5">
+              <span class="text-[11px] font-mono-tech uppercase t-accent">Equipos de Ingeniería</span>
+              <h3 class="font-display text-xl mt-1">Frontend / Full-Stack Junior</h3>
+              <p class="text-xs sm:text-sm t-muted mt-1.5 leading-relaxed">
+                Disponible presencial, híbrido o remoto para sumarme a equipos con <strong style="color: var(--text);">React, TypeScript y Python (Django / FastAPI)</strong>.
+              </p>
+            </div>
+            <div class="studio-card p-5">
+              <span class="text-[11px] font-mono-tech uppercase t-accent">Negocios Locales · 48–72 h</span>
+              <h3 class="font-display text-xl mt-1">Sitios Web a Medida</h3>
+              <p class="text-xs sm:text-sm t-muted mt-1.5 leading-relaxed">
+                Landing pages y sitios rápidos con identidad propia, botón directo a <strong style="color: var(--text);">WhatsApp y Google Maps</strong> en Santiago y Valparaíso.
+              </p>
             </div>
           </div>
 
-          <div class="flex items-center justify-between text-xs t-muted px-2">
+          <div class="studio-card p-6 sm:p-7 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <p class="font-display text-xl sm:text-2xl">Conversemos directo</p>
+              <p class="text-xs font-mono-tech t-muted">yastinvillarroel2005@gmail.com · +56 9 3217 1655</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <a href="https://wa.me/56932171655?text=Hola%20Yastin%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-primary text-xs sm:text-sm px-4 py-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                <span>WhatsApp</span>
+              </a>
+              <a href="mailto:yastinvillarroel2005@gmail.com"
+                 title="yastinvillarroel2005@gmail.com"
+                 class="btn-ghost text-xs sm:text-sm px-4 py-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>Correo</span>
+              </a>
+              <a href="https://www.linkedin.com/in/yastin-villarroel-cancino/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-ghost text-xs sm:text-sm px-4 py-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/Yastin-Can"
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-ghost text-xs sm:text-sm px-4 py-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between text-xs t-muted px-1">
             <span>Yastin Villarroel Cancino · Santiago / Valparaíso, Chile</span>
             <button data-goto="0" class="btn-ghost text-xs px-3 py-1.5">← Volver al inicio</button>
           </div>
@@ -445,6 +506,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

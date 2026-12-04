@@ -1,10 +1,15 @@
 /* ==========================================================================
-   YASTIN VILLARROEL CANCINO — PORTAFOLIO HORIZONTAL (v5)
-   4 universos: minimal | elegante | gamer | pixel
+   YASTIN VILLARROEL CANCINO — PORTAFOLIO HORIZONTAL (v6)
+   4 universos (minimal | elegante | gamer | pixel) × 2 modos (light | dark)
    ========================================================================== */
 
+[data-mode="light"] { color-scheme: light; }
+[data-mode="dark"] { color-scheme: dark; }
+
+/* 1. MINIMALISTA — Claro (default) y Oscuro */
 :root,
-[data-theme="minimal"] {
+[data-theme="minimal"],
+[data-theme="minimal"][data-mode="light"] {
   --bg: #f8f8f5;
   --bg-elevated: #ffffff;
   --bg-subtle: #efefe9;
@@ -30,8 +35,27 @@
   --display-tracking: -0.02em;
 }
 
-/* Elegante v5: Editorial de lujo cálido (marfil oscuro / espresso / oro rosa-champaña) */
-[data-theme="elegante"] {
+[data-theme="minimal"][data-mode="dark"] {
+  --bg: #111110;
+  --bg-elevated: #191917;
+  --bg-subtle: #242420;
+  --bg-nav: rgba(17, 17, 16, 0.86);
+  --text: #f4f4ef;
+  --text-muted: #a1a198;
+  --accent: #f07238;
+  --accent-soft: rgba(240, 114, 56, 0.14);
+  --accent-fg: #111110;
+  --border: rgba(244, 244, 239, 0.12);
+  --border-strong: rgba(244, 244, 239, 0.28);
+  --spotlight: rgba(240, 114, 56, 0.11);
+  --arc-stroke: #f07238;
+  --arc-fill: #191917;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* 2. ELEGANTE — Oscuro (default) y Claro (papel marfil + bronce editorial) */
+[data-theme="elegante"],
+[data-theme="elegante"][data-mode="dark"] {
   --bg: #0e0c0b;
   --bg-elevated: #171412;
   --bg-subtle: #221d1a;
@@ -57,7 +81,27 @@
   --display-tracking: -0.015em;
 }
 
-[data-theme="gamer"] {
+[data-theme="elegante"][data-mode="light"] {
+  --bg: #f6f1e9;
+  --bg-elevated: #fdfaf5;
+  --bg-subtle: #ece3d5;
+  --bg-nav: rgba(246, 241, 233, 0.88);
+  --text: #1d1815;
+  --text-muted: #665b50;
+  --accent: #9a6e27;
+  --accent-soft: rgba(154, 110, 39, 0.12);
+  --accent-fg: #fdfaf5;
+  --border: rgba(154, 110, 39, 0.22);
+  --border-strong: rgba(154, 110, 39, 0.5);
+  --spotlight: rgba(154, 110, 39, 0.09);
+  --arc-stroke: #9a6e27;
+  --arc-fill: #fdfaf5;
+  --shadow-card: 0 14px 36px rgba(45, 32, 16, 0.08);
+}
+
+/* 3. GAMER — Oscuro (default) y Claro (cyber lab daylight) */
+[data-theme="gamer"],
+[data-theme="gamer"][data-mode="dark"] {
   --bg: #050712;
   --bg-elevated: #0b1024;
   --bg-subtle: #111834;
@@ -83,7 +127,27 @@
   --display-tracking: -0.01em;
 }
 
-[data-theme="pixel"] {
+[data-theme="gamer"][data-mode="light"] {
+  --bg: #f1f5fb;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #e3ebf6;
+  --bg-nav: rgba(241, 245, 251, 0.88);
+  --text: #0b1224;
+  --text-muted: #4b5b78;
+  --accent: #008b7d;
+  --accent-soft: rgba(0, 139, 125, 0.12);
+  --accent-fg: #ffffff;
+  --border: rgba(0, 139, 125, 0.26);
+  --border-strong: rgba(0, 139, 125, 0.62);
+  --spotlight: rgba(0, 139, 125, 0.1);
+  --arc-stroke: #008b7d;
+  --arc-fill: #ffffff;
+  --shadow-card: 0 8px 24px rgba(11, 18, 36, 0.07), inset 0 0 0 1px rgba(109, 40, 217, 0.12);
+}
+
+/* 4. PIXEL — Oscuro (default) y Claro (retro crema cálido) */
+[data-theme="pixel"],
+[data-theme="pixel"][data-mode="dark"] {
   --bg: #16162a;
   --bg-elevated: #20203a;
   --bg-subtle: #2a2a4a;
@@ -109,6 +173,24 @@
   --display-tracking: -0.03em;
 }
 
+[data-theme="pixel"][data-mode="light"] {
+  --bg: #f5efe0;
+  --bg-elevated: #fffaf0;
+  --bg-subtle: #e8dec8;
+  --bg-nav: rgba(245, 239, 224, 0.92);
+  --text: #1c1b2e;
+  --text-muted: #585572;
+  --accent: #d96b0b;
+  --accent-soft: rgba(217, 107, 11, 0.14);
+  --accent-fg: #fffaf0;
+  --border: rgba(28, 27, 46, 0.28);
+  --border-strong: #d96b0b;
+  --spotlight: rgba(217, 107, 11, 0.1);
+  --arc-stroke: #d96b0b;
+  --arc-fill: #fffaf0;
+  --shadow-card: 0 5px 0 rgba(28, 27, 46, 0.22), 0 0 0 2px rgba(28, 27, 46, 0.14);
+}
+
 * { box-sizing: border-box; }
 
 html, body {
@@ -130,11 +212,19 @@ html, body {
 [data-theme="minimal"] .ambient-layer {
   background: radial-gradient(circle at 82% 10%, rgba(217, 93, 36, 0.06), transparent 45%);
 }
+[data-theme="minimal"][data-mode="dark"] .ambient-layer {
+  background: radial-gradient(circle at 82% 10%, rgba(240, 114, 56, 0.11), transparent 48%);
+}
 
 [data-theme="elegante"] .ambient-layer {
   background:
     radial-gradient(ellipse at 20% 0%, rgba(229, 192, 123, 0.14), transparent 50%),
     radial-gradient(ellipse at 85% 95%, rgba(168, 85, 60, 0.1), transparent 45%);
+}
+[data-theme="elegante"][data-mode="light"] .ambient-layer {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(154, 110, 39, 0.09), transparent 50%),
+    radial-gradient(ellipse at 85% 95%, rgba(180, 120, 70, 0.07), transparent 45%);
 }
 
 [data-theme="gamer"] .ambient-layer {
@@ -143,9 +233,19 @@ html, body {
     linear-gradient(90deg, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
   background-size: 40px 40px;
 }
+[data-theme="gamer"][data-mode="light"] .ambient-layer {
+  background-image:
+    linear-gradient(rgba(0, 139, 125, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 40, 217, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
 
 [data-theme="pixel"] .ambient-layer {
   background-image: radial-gradient(rgba(255, 159, 28, 0.12) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+[data-theme="pixel"][data-mode="light"] .ambient-layer {
+  background-image: radial-gradient(rgba(217, 107, 11, 0.14) 1.5px, transparent 1.5px);
   background-size: 20px 20px;
 }
 
@@ -179,14 +279,20 @@ html, body {
     height: 100vh;
     flex-shrink: 0;
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 74px 64px 132px;
-    overflow: hidden;
+    padding: clamp(82px, 10vh, 96px) 64px clamp(122px, 15.5vh, 136px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .scene::-webkit-scrollbar { display: none; }
+
+  .scene > * {
+    margin: auto 0;
   }
 
   .project-shot img {
-    height: 195px;
+    height: clamp(135px, 20vh, 185px);
     object-fit: cover;
     object-position: top;
   }
@@ -215,6 +321,16 @@ html, body {
 [data-theme="gamer"] .hero-title { font-size: clamp(1.85rem, 3.6vw, 2.85rem); line-height: 1.15; }
 [data-theme="pixel"] .hero-title { font-size: clamp(1.55rem, 3vw, 2.35rem); line-height: 1.28; }
 
+@media (min-width: 960px) and (max-height: 780px) {
+  .scene {
+    padding: 88px 64px 120px;
+  }
+  [data-theme="minimal"] .hero-title { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+  [data-theme="elegante"] .hero-title { font-size: clamp(2rem, 4.1vw, 3.2rem); }
+  [data-theme="gamer"] .hero-title { font-size: clamp(1.65rem, 3.1vw, 2.45rem); }
+  [data-theme="pixel"] .hero-title { font-size: clamp(1.35rem, 2.5vw, 1.95rem); }
+}
+
 [data-theme="elegante"] .accent-word,
 [data-theme="minimal"] .accent-word { font-style: italic; }
 
@@ -231,7 +347,7 @@ html, body {
 
 .nav-pill {
   pointer-events: auto;
-  max-width: 1100px;
+  max-width: 1024px;
   margin: 0 auto;
   background: var(--bg-nav);
   backdrop-filter: blur(14px);
@@ -298,6 +414,31 @@ html, body {
   font-weight: 500; transition: all 0.2s ease; cursor: pointer;
 }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+/* Toggle modo claro / oscuro */
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.mode-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+[data-mode="light"] .mode-toggle .icon-sun { display: none; }
+[data-mode="light"] .mode-toggle .icon-moon { display: block; }
+[data-mode="dark"] .mode-toggle .icon-sun { display: block; }
+[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
 
 /* Chips de tecnología con ícono SVG + nombre */
 .tech-pill {
