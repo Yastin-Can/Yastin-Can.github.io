@@ -1,11 +1,10 @@
 /* ==========================================================================
-   FOX RUNNER — Motor único (2D Sprite Sheet + Zorro Pixel 48x32)
-   4 estilos (minimal | elegante | gamer | pixel) × 2 modos (light | dark)
+   FOX RUNNER v20 — Terreno T1 (Planeta + Paralaje) & Descanso D1 (0-5s) + D2 (>5s)
+   4 estilos (minimal | elegante | gamer/cyberpunk | pixel) × 2 modos (light | dark)
    ========================================================================== */
 
 (() => {
-  // 6 frames 48x32 del zorro pixel-art con proporciones reales (derivados 1:1 del ciclo de galope)
-  // '.' transparente | O pelaje | H brillo | S sombra | W crema | D patas/orejas | E ojo/nariz
+  // 6 frames 48x32 de carrera (proporciones reales 1:1)
   const PIXEL_FOX_RUN = [
     // Frame 0
     [
@@ -219,8 +218,81 @@
     ]
   ];
 
-  // Máscara 24x16 (bloques 2x2 píxeles del sprite = 4x4 px en pantalla) para la transición
-  // exclusiva al entrar o salir del estilo 'pixel'.
+  // 2 frames 48x32 de descanso: Frame 0 = sentado atento (0-5s), Frame 1 = bolita durmiendo (>5s)
+  const PIXEL_FOX_IDLE = [
+    // Frame 0
+    [
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '.............................OH.H...............',
+      '.............................HHEH...............',
+      '............................EHHSH...............',
+      '............................EHOOOO..............',
+      '............................OOOOEO..............',
+      '...........................OOOHHHOOS............',
+      '...........................OOHWWWWWW............',
+      '...........................OOHWWH...............',
+      '...........................OOHWWW...............',
+      '..........................OOOHWWW...............',
+      '..........................OOOOWWW...............',
+      '.........................OOOOOHWW...............',
+      '........................OOOOOOOWW...............',
+      '......................OOOOOOOOHWH...............',
+      '......................OOOOOOOOHH................',
+      '.....................OOOOOOSOOHH................',
+      '.....................OOOOOSSOHO.................',
+      '....................OOOOOSHOOOO.................',
+      '....................OOOOOHHOHSO.................',
+      '....................OOOOOHSOOSS.................',
+      '.............OOOOOO.OOOOOOSOSSS.................',
+      '............OOOSSSOOOOOOOSO.SSD.................',
+      '............OOOOOOHWWWOSSD..SSD.................',
+      '............SOOOOHWWWWWHSSDD.SDDD...............',
+      '............DSSOOHWWWWWW.....SD.................',
+      '.............DSSSSHWWWHW........................',
+      '................................................',
+      '................................................'
+    ],
+    // Frame 1
+    [
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '................................................',
+      '............................HH..................',
+      '............................HH..................',
+      '..................HHHHHHHHHHHHH.................',
+      '...............OOOOOOOOOOOOOOOOO................',
+      '..............OOOOOOOOOOOOOOOOOOOOOOO...........',
+      '.............OOOOOOOOOOOOOOOOOOOOOOOO...........',
+      '............OOOOOOOOOOOOOOOOOOOOOOOOO...........',
+      '...........OOOOOOOOOOOOOOOOOOOOEEOOO............',
+      '...........OOOOOOOOOOOOOOOOOOOOOOOO.............',
+      '...........OOOOOOOOOOOOOOOOOOOOOOOO.............',
+      '...........OOOOOOOSSSSOOOOOOOOOOOOO.............',
+      '...........OOOOOOOOOOOSSSSSWOOOOOOO.............',
+      '...........OOOOOOOOOOOOOOOOWWWW.................',
+      '...........SSSSSSSSSSSSSSSWWWWWW................',
+      '............SSSSSSSSSSSSSSWWWWW.................',
+      '..............SSSSSSSSSSSSSWWW..................',
+      '................SSSSSSSSSSWW....................',
+      '................................................',
+      '................................................'
+    ]
+  ];
+
+  // Máscara 24x16 (bloques 4x4 px en pantalla) para la transición exclusiva al entrar/salir de 'pixel'
   const MASK_COLS = 24;
   const MASK_ROWS = 16;
   const MASK_COUNT = MASK_COLS * MASK_ROWS;
@@ -234,11 +306,8 @@
   const MASK_RANK = new Uint16Array(MASK_COUNT);
   MASK_ORDER.forEach((cellIndex, rank) => { MASK_RANK[cellIndex] = rank; });
 
-  // 3 obstáculos base compartidos (0: roca/bloque, 1: pilar/tronco, 2: pincho/prisma).
-  // En 'pixel' se dibujan con estas 3 matrices 8-bit; en los otros 3 estilos
-  // son exactamente los mismos 3 objetos cambiando solo su apariencia.
+  // 3 obstáculos base compartidos que solo cambian de apariencia según el estilo
   const PIXEL_OBSTACLES = [
-    // 0: Bloque / roca
     [
       '..33333333..',
       '.3111111113.',
@@ -248,7 +317,6 @@
       '311111333333',
       '333333333333'
     ],
-    // 1: Pilar / tronco
     [
       '333333333333',
       '322111111333',
@@ -259,7 +327,6 @@
       '.3221111333.',
       '.3221111333.'
     ],
-    // 2: Pincho / prisma
     [
       '.....22.....',
       '....3223....',
@@ -271,16 +338,24 @@
     ]
   ];
 
-  // Paletas por estilo × modo (zorro + obstáculos + polvo)
+  // Paletas por estilo × modo (zorro pixel, obstáculos, superficie del planeta y paralaje)
   const PALETTES = {
     minimal: {
       light: {
         obs: { '1': '#6e6a63', '2': '#d95d24', '3': '#262421' },
+        rim: '#1f1d1b',
+        subRim: 'rgba(217, 93, 36, 0.35)',
+        parallax: 'rgba(217, 93, 36, 0.13)',
+        parallaxAlt: 'rgba(31, 29, 27, 0.08)',
         dust: 'rgba(217, 93, 36, 0.55)',
-        shadow: 'rgba(17, 17, 17, 0.22)'
+        shadow: 'rgba(17, 17, 17, 0.2)'
       },
       dark: {
         obs: { '1': '#7c7972', '2': '#f07238', '3': '#d4d0c7' },
+        rim: '#f07238',
+        subRim: 'rgba(244, 244, 239, 0.22)',
+        parallax: 'rgba(240, 114, 56, 0.16)',
+        parallaxAlt: 'rgba(244, 244, 239, 0.08)',
         dust: 'rgba(240, 114, 56, 0.6)',
         shadow: 'rgba(0, 0, 0, 0.45)'
       }
@@ -288,23 +363,39 @@
     elegante: {
       dark: {
         obs: { '1': '#2d2622', '2': '#e5c07b', '3': '#8f7240' },
+        rim: '#e5c07b',
+        subRim: 'rgba(229, 192, 123, 0.32)',
+        parallax: 'rgba(229, 192, 123, 0.16)',
+        parallaxAlt: 'rgba(247, 241, 232, 0.08)',
         dust: 'rgba(229, 192, 123, 0.55)',
         shadow: 'rgba(0, 0, 0, 0.5)'
       },
       light: {
         obs: { '1': '#d8cbb8', '2': '#9a6e27', '3': '#4a3d31' },
+        rim: '#9a6e27',
+        subRim: 'rgba(154, 110, 39, 0.3)',
+        parallax: 'rgba(154, 110, 39, 0.14)',
+        parallaxAlt: 'rgba(74, 61, 49, 0.09)',
         dust: 'rgba(154, 110, 39, 0.5)',
         shadow: 'rgba(29, 24, 21, 0.2)'
       }
     },
     gamer: {
       dark: {
-        obs: { '1': '#151e3d', '2': '#00f5d4', '3': '#a855f7' },
+        obs: { '1': '#151e3d', '2': '#00f5d4', '3': '#d946ef' },
+        rim: '#00f5d4',
+        subRim: '#d946ef',
+        parallax: 'rgba(168, 85, 247, 0.22)',
+        parallaxAlt: 'rgba(0, 245, 212, 0.38)',
         dust: 'rgba(0, 245, 212, 0.65)',
-        shadow: 'rgba(0, 245, 212, 0.22)'
+        shadow: 'rgba(0, 245, 212, 0.24)'
       },
       light: {
-        obs: { '1': '#dce6f5', '2': '#008b7d', '3': '#6d28d9' },
+        obs: { '1': '#dce6f5', '2': '#008b7d', '3': '#9333ea' },
+        rim: '#008b7d',
+        subRim: '#9333ea',
+        parallax: 'rgba(147, 51, 234, 0.13)',
+        parallaxAlt: 'rgba(0, 139, 125, 0.28)',
         dust: 'rgba(0, 139, 125, 0.55)',
         shadow: 'rgba(11, 18, 36, 0.2)'
       }
@@ -313,12 +404,20 @@
       dark: {
         fox: { O: '#ff9f1c', H: '#ffd166', S: '#d96b14', W: '#faf6eb', D: '#5c2e18', E: '#0f0d18' },
         obs: { '1': '#2ec4b6', '2': '#ff9f1c', '3': '#0d0d1a' },
+        rim: '#ff9f1c',
+        subRim: '#9c4a1a',
+        parallax: 'rgba(46, 196, 182, 0.18)',
+        parallaxAlt: 'rgba(255, 159, 28, 0.22)',
         dust: 'rgba(255, 159, 28, 0.72)',
         shadow: 'rgba(9, 9, 20, 0.45)'
       },
       light: {
         fox: { O: '#e87a14', H: '#ffb74d', S: '#b85609', W: '#fffaf0', D: '#2a1e26', E: '#11101d' },
         obs: { '1': '#2a9d8f', '2': '#d96b0b', '3': '#1c1b2e' },
+        rim: '#d96b0b',
+        subRim: '#8c4b18',
+        parallax: 'rgba(42, 157, 143, 0.16)',
+        parallaxAlt: 'rgba(217, 107, 11, 0.2)',
         dust: 'rgba(217, 107, 11, 0.62)',
         shadow: 'rgba(28, 27, 46, 0.22)'
       }
@@ -327,7 +426,7 @@
 
   const CANVAS_W = 820;
   const CANVAS_H = 220;
-  const ARC_OFFSET_Y = CANVAS_H - 82; // 138px (espacio libre superior para que nunca se corte al saltar)
+  const ARC_OFFSET_Y = CANVAS_H - 82; // 138px
 
   function arcYAt(x) {
     const t = Math.max(0, Math.min(1, (x - 10) / 800));
@@ -342,9 +441,8 @@
     return Math.atan2(dy, 800);
   }
 
-  function createFoxRunner(canvas, options = {}) {
+  function createFoxRunner(canvas) {
     const ctx = canvas.getContext('2d');
-    const arcTrack = options.arcTrack || null;
     const reducedMotionMQ = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let theme = 'minimal';
@@ -356,7 +454,8 @@
     let worldX = 0;
     let targetWorldX = 0;
     let isMoving = false;
-    let idleTime = 0;
+    let idleMs = 0;
+    let wasDeepIdle = false;
 
     // 6 obstáculos fijos ubicados ENTRE escenas (zonas seguras en 0, 800, 1600, 2400)
     const MAP_OBSTACLES = [
@@ -371,7 +470,6 @@
       sprite: PIXEL_OBSTACLES[item.variant]
     }));
 
-    // Dimensiones unificadas 1:1 entre zorro ilustrado (96x64) y zorro pixel (48x32 * 2 = 96x64)
     const FOX_X = 410;
     const FOX_DRAW_W = 96;
     const FOX_DRAW_H = 64;
@@ -382,7 +480,7 @@
     let foxVy = 0;
     let isJumping = false;
     let runFrameAcc = 0;
-    let pixelTransition = null; // Solo activo al entrar o salir de 'pixel'
+    let pixelTransition = null;
 
     const particles = [];
 
@@ -411,16 +509,269 @@
       }
     }
 
-    // Precarga de sprite sheets 2D ilustrados (6 frames x 192x128) para minimal, elegante y gamer
+    // Precarga de sprite sheets de carrera (6 frames) y descanso (2 frames: 0=sentado, 1=reposo D2)
     const SHEET_FRAME_W = 192;
     const SHEET_FRAME_H = 128;
     const SHEET_FRAME_COUNT = 6;
-    const spriteSheets = {};
+    const runSheets = {};
+    const idleSheets = {};
     ['minimal', 'elegante', 'gamer'].forEach((name) => {
-      const img = new Image();
-      img.src = `./assets/fox-run-${name}.png?v=19`;
-      spriteSheets[name] = img;
+      const rImg = new Image();
+      rImg.src = `./assets/fox-run-${name}.png?v=20`;
+      runSheets[name] = rImg;
+
+      const iImg = new Image();
+      iImg.src = `./assets/fox-idle-${name}.png?v=20`;
+      idleSheets[name] = iImg;
     });
+
+    // =========================================================================
+    // TERRENO T1 — CAPA 0: PARALAJE LENTO (0.35x) DETRÁS DEL HORIZONTE CURVO
+    // =========================================================================
+    const CYBER_BUILDINGS = [
+      { w: 18, h: 18, ant: true },
+      { w: 24, h: 12, ant: false },
+      { w: 14, h: 22, ant: true },
+      { w: 26, h: 15, ant: false },
+      { w: 16, h: 19, ant: true }
+    ];
+
+    function drawParallaxLayer(pal) {
+      const pxShift = worldX * 0.35;
+      ctx.save();
+
+      if (theme === 'minimal') {
+        // Colinas suaves minimalistas + pequeños pinos planos espaciados
+        const period = 160;
+        const off = ((pxShift % period) + period) % period;
+        for (let x = -period - off; x < CANVAS_W + period; x += period) {
+          const cx = x + period * 0.5;
+          if (cx < 50 || cx > CANVAS_W - 50) continue;
+          const fade = Math.sin(Math.PI * Math.max(0, Math.min(1, (cx - 40) / (CANVAS_W - 80))));
+          const baseY = arcYAt(cx);
+          const ang = arcAngleAt(cx);
+          ctx.save();
+          ctx.translate(cx, baseY);
+          ctx.rotate(ang);
+          ctx.globalAlpha = fade;
+          ctx.fillStyle = pal.parallax;
+          ctx.beginPath();
+          ctx.moveTo(-58, 2);
+          ctx.quadraticCurveTo(0, -24, 58, 2);
+          ctx.closePath();
+          ctx.fill();
+
+          // Pequeño pino minimalista
+          ctx.fillStyle = pal.parallaxAlt;
+          ctx.beginPath();
+          ctx.moveTo(24, 0);
+          ctx.lineTo(29, -13);
+          ctx.lineTo(34, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (theme === 'elegante') {
+        // Balaustrada / arcos clásicos de terraza editorial en trazo dorado sutil
+        const period = 84;
+        const off = ((pxShift % period) + period) % period;
+        for (let x = 36 - off; x < CANVAS_W - 36; x += period) {
+          if (x < 55 || x > CANVAS_W - 55) continue;
+          const fade = Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 45) / (CANVAS_W - 90))));
+          const baseY = arcYAt(x);
+          const ang = arcAngleAt(x);
+          ctx.save();
+          ctx.translate(x, baseY);
+          ctx.rotate(ang);
+          ctx.globalAlpha = fade;
+          ctx.strokeStyle = pal.parallax;
+          ctx.lineWidth = 1.2;
+          // Pilar fino y arco clásico bajo
+          ctx.beginPath();
+          ctx.moveTo(-18, 0);
+          ctx.lineTo(-18, -11);
+          ctx.quadraticCurveTo(0, -18, 18, -11);
+          ctx.lineTo(18, 0);
+          ctx.stroke();
+          ctx.fillStyle = pal.parallax;
+          ctx.beginPath();
+          ctx.arc(0, -14, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (theme === 'gamer') {
+        // Skyline cyberpunk bajo con ventanitas/antenas neón en paralaje
+        const step = 64;
+        const idxBase = Math.floor(pxShift / step);
+        const off = ((pxShift % step) + step) % step;
+        for (let i = -1; i < Math.ceil(CANVAS_W / step) + 2; i++) {
+          const x = i * step - off;
+          if (x < 55 || x > CANVAS_W - 55) continue;
+          const fade = Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 45) / (CANVAS_W - 90))));
+          const b = CYBER_BUILDINGS[(((i + idxBase) % CYBER_BUILDINGS.length) + CYBER_BUILDINGS.length) % CYBER_BUILDINGS.length];
+          const baseY = arcYAt(x);
+          const ang = arcAngleAt(x);
+          ctx.save();
+          ctx.translate(x, baseY + 1);
+          ctx.rotate(ang);
+          ctx.globalAlpha = fade;
+          ctx.fillStyle = pal.parallax;
+          ctx.fillRect(-b.w / 2, -b.h, b.w, b.h);
+          ctx.strokeStyle = pal.parallaxAlt;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-b.w / 2, -b.h, b.w, b.h);
+          if (b.ant) {
+            ctx.beginPath();
+            ctx.moveTo(0, -b.h);
+            ctx.lineTo(0, -b.h - 6);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      } else {
+        // Pixel: montañitas escalonadas 8-bit en paralaje
+        const period = 132;
+        const off = Math.round(((pxShift % period) + period) % period);
+        for (let x = -period - off; x < CANVAS_W + period; x += period) {
+          const cx = x + 66;
+          if (cx < 60 || cx > CANVAS_W - 60) continue;
+          const fade = Math.sin(Math.PI * Math.max(0, Math.min(1, (cx - 50) / (CANVAS_W - 100))));
+          const baseY = Math.round(arcYAt(cx));
+          ctx.save();
+          ctx.globalAlpha = fade;
+          ctx.fillStyle = pal.parallax;
+          // Pirámide escalonada 8-bit (bloques de 4px)
+          for (let stepRow = 0; stepRow < 4; stepRow++) {
+            const halfW = (4 - stepRow) * 8;
+            const yTop = baseY - (stepRow + 1) * 4;
+            ctx.fillRect(Math.round(cx - halfW), yTop, halfW * 2, 4);
+          }
+          ctx.restore();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // TERRENO T1 — CAPA 1: SUPERFICIE DEL PLANETA POR ESTILO (1.0x worldX)
+    // =========================================================================
+    function strokeArcOffset(dyOffset, lineWidth, strokeStyle, glowColor = null, glowBlur = 0) {
+      ctx.save();
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.lineCap = 'round';
+      if (glowColor && glowBlur > 0) {
+        ctx.shadowColor = glowColor;
+        ctx.shadowBlur = glowBlur;
+      }
+      ctx.beginPath();
+      ctx.moveTo(10, ARC_OFFSET_Y + 82 + dyOffset);
+      ctx.quadraticCurveTo(410, ARC_OFFSET_Y - 42 + dyOffset, 810, ARC_OFFSET_Y + 82 + dyOffset);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPlanetSurface(pal) {
+      ctx.save();
+
+      if (theme === 'minimal') {
+        // Superficie limpia terracota/carbón + segunda hebra sutil y guijarros planos
+        strokeArcOffset(0, 4, pal.rim);
+        strokeArcOffset(5.5, 1.4, pal.subRim);
+
+        const spacing = 64;
+        const off = ((worldX % spacing) + spacing) % spacing;
+        for (let x = 28 - off; x < CANVAS_W - 28; x += spacing) {
+          if (x < 24 || x > CANVAS_W - 24) continue;
+          const y = arcYAt(x);
+          const ang = arcAngleAt(x);
+          ctx.save();
+          ctx.translate(x, y + 5.5);
+          ctx.rotate(ang);
+          ctx.fillStyle = pal.obs['2'];
+          ctx.globalAlpha = 0.55;
+          ctx.beginPath();
+          ctx.roundRect(-5, -1.5, 10, 3, 1.5);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (theme === 'elegante') {
+        // Cornisa editorial con doble filete dorado y engastes en rombo
+        strokeArcOffset(0, 3.2, pal.rim, mode === 'dark' ? 'rgba(229,192,123,0.35)' : null, 6);
+        strokeArcOffset(6.5, 1.1, pal.subRim);
+
+        const spacing = 68;
+        const off = ((worldX % spacing) + spacing) % spacing;
+        for (let x = 28 - off; x < CANVAS_W - 28; x += spacing) {
+          if (x < 24 || x > CANVAS_W - 24) continue;
+          const y = arcYAt(x);
+          const ang = arcAngleAt(x);
+          ctx.save();
+          ctx.translate(x, y + 3.2);
+          ctx.rotate(ang);
+          ctx.fillStyle = pal.rim;
+          ctx.globalAlpha = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(0, -3);
+          ctx.lineTo(4, 0);
+          ctx.lineTo(0, 3);
+          ctx.lineTo(-4, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (theme === 'gamer') {
+        // Autopista cyberpunk: riel neón cian superior + sub-riel magenta con trazos de circuito
+        strokeArcOffset(0, 3.4, pal.rim, mode === 'dark' ? pal.rim : null, 8);
+        strokeArcOffset(7, 1.6, pal.subRim, mode === 'dark' ? pal.subRim : null, 5);
+
+        const spacing = 52;
+        const off = ((worldX % spacing) + spacing) % spacing;
+        for (let x = 24 - off; x < CANVAS_W - 24; x += spacing) {
+          if (x < 22 || x > CANVAS_W - 22) continue;
+          const y = arcYAt(x);
+          const ang = arcAngleAt(x);
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(ang);
+          // Conector diagonal estilo PCB entre riel cian y sub-riel magenta
+          ctx.strokeStyle = pal.rim;
+          ctx.globalAlpha = 0.75;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-4, 0.5);
+          ctx.lineTo(2, 6.8);
+          ctx.stroke();
+          ctx.fillStyle = pal.subRim;
+          ctx.beginPath();
+          ctx.arc(2, 6.8, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else {
+        // Pixel: bloques retro 16-bit de plataforma (franja superior + dientecitos + ladrillos de tierra)
+        const blockW = 16;
+        const off = ((worldX % blockW) + blockW) % blockW;
+        const stepIdxBase = Math.floor(worldX / blockW);
+        for (let i = -1; i < Math.ceil(CANVAS_W / blockW) + 2; i++) {
+          const x = Math.round(i * blockW - off);
+          if (x < 12 || x > CANVAS_W - 12) continue;
+          const y = Math.round(arcYAt(x));
+          const isAlt = (((i + stepIdxBase) % 2) + 2) % 2 === 0;
+          // Capa superior de pasto/ámbar 8-bit
+          ctx.fillStyle = pal.rim;
+          ctx.fillRect(x - 8, y - 2, blockW, 4);
+          // Dientecito alternado + bloque de tierra debajo
+          ctx.fillStyle = pal.obs['1'];
+          ctx.fillRect(x - (isAlt ? 6 : 2), y + 2, 6, 2);
+          ctx.fillStyle = pal.subRim;
+          ctx.fillRect(x - 7, y + 4, blockW - 2, 4);
+        }
+      }
+
+      ctx.restore();
+    }
 
     // Mismos 3 obstáculos base cambiando solo de apariencia según el estilo
     function drawSmoothObstacle(ob, pal) {
@@ -482,65 +833,16 @@
       ctx.restore();
     }
 
-    // Textura sutil sobre la curva del arco acorde a cada estilo (acoplada a worldX)
-    function drawTerrainAccent(pal) {
-      const spacing = theme === 'pixel' ? 28 : 56;
-      const offset = ((worldX % spacing) + spacing) % spacing;
-      ctx.save();
-      for (let x = 24 - offset; x < CANVAS_W - 24; x += spacing) {
-        if (x < 22 || x > CANVAS_W - 22) continue;
-        const y = arcYAt(x);
-        const ang = arcAngleAt(x);
-        ctx.save();
-        ctx.translate(x, y + 1);
-        ctx.rotate(ang);
-
-        if (theme === 'pixel') {
-          ctx.fillStyle = pal.obs['1'];
-          ctx.fillRect(-5, -2, 10, 3);
-          ctx.fillStyle = pal.obs['2'];
-          ctx.fillRect(-3, -3, 6, 2);
-        } else if (theme === 'gamer') {
-          ctx.fillStyle = pal.obs['2'];
-          ctx.globalAlpha = 0.8;
-          if (mode === 'dark') {
-            ctx.shadowColor = pal.obs['2'];
-            ctx.shadowBlur = 6;
-          }
-          ctx.fillRect(-4, -1.5, 8, 2.5);
-        } else if (theme === 'elegante') {
-          ctx.fillStyle = pal.obs['2'];
-          ctx.globalAlpha = 0.75;
-          ctx.beginPath();
-          ctx.moveTo(0, -3.5);
-          ctx.lineTo(3.5, 0);
-          ctx.lineTo(0, 3.5);
-          ctx.lineTo(-3.5, 0);
-          ctx.closePath();
-          ctx.fill();
-        } else {
-          ctx.fillStyle = pal.obs['2'];
-          ctx.globalAlpha = 0.45;
-          ctx.beginPath();
-          ctx.roundRect(-4, -1.5, 8, 2.5, 1.5);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-      ctx.restore();
-    }
-
-    // Micro-guiño sutil y distinto por estilo cuando el zorro está en reposo (sin distraer)
-    function drawIdleDetail(pal, groundY, now) {
+    // Ambientación extra cuando el zorro lleva > 5s descansando (Etapa D2)
+    function drawDeepIdleAmbient(pal, groundY, now) {
       const t = now * 0.0022;
       ctx.save();
       if (theme === 'elegante') {
-        // Pequeño destello dorado suave flotando cerca de la cabeza
-        const sx = FOX_X + facing * 34;
-        const sy = groundY - 46 + Math.sin(t) * 2.5;
-        const alpha = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.4));
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = pal.obs['2'];
+        // Destello dorado suave junto a la pose regia de esfinge
+        const sx = FOX_X + facing * 36;
+        const sy = groundY - 44 + Math.sin(t) * 2.5;
+        ctx.globalAlpha = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.4));
+        ctx.fillStyle = pal.rim;
         ctx.beginPath();
         ctx.moveTo(sx, sy - 4.5);
         ctx.quadraticCurveTo(sx, sy, sx + 4.5, sy);
@@ -549,26 +851,27 @@
         ctx.quadraticCurveTo(sx, sy, sx, sy - 4.5);
         ctx.fill();
       } else if (theme === 'gamer') {
-        // Pulso holográfico muy sutil en el suelo bajo el zorro
-        const pulse = 0.5 + 0.5 * Math.sin(t * 2);
-        ctx.strokeStyle = pal.obs['2'];
-        ctx.globalAlpha = 0.18 + 0.22 * pulse;
-        ctx.lineWidth = 1.2;
+        // Anillo de escaneo standby alternando cian y magenta bajo el zorro agazapado
+        const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
+        ctx.strokeStyle = pulse > 0.5 ? pal.rim : pal.subRim;
+        ctx.globalAlpha = 0.22 + 0.26 * pulse;
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.ellipse(FOX_X, groundY - 1, 28 + pulse * 6, 3.5 + pulse * 1.2, 0, 0, Math.PI * 2);
+        ctx.ellipse(FOX_X, groundY - 1, 30 + pulse * 7, 3.5 + pulse * 1.2, 0, 0, Math.PI * 2);
         ctx.stroke();
-      } else if (theme === 'pixel' && idleTime > 180) {
-        // Diminuta 'z' 8-bit flotando suave tras unos segundos de calma
-        const zx = Math.round(FOX_X + facing * 28);
-        const zy = Math.round(groundY - 56 - ((t * 5) % 10));
-        const alpha = 1 - ((t * 5) % 10) / 10;
-        ctx.globalAlpha = alpha * 0.85;
-        ctx.fillStyle = pal.obs['2'];
-        // Letra 'z' pixelada 5x5 (escala 2px)
-        const z = ['1111', '..1.', '.1..', '1111'];
-        for (let r = 0; r < z.length; r++) {
-          for (let c = 0; c < z[r].length; c++) {
-            if (z[r][c] === '1') ctx.fillRect(zx + c * 2, zy + r * 2, 2, 2);
+      } else if (theme === 'pixel') {
+        // Dos 'z' 8-bit flotando sobre la bolita dormida
+        for (let k = 0; k < 2; k++) {
+          const cycle = ((t * 4.2 + k * 5) % 10) / 10;
+          const zx = Math.round(FOX_X + facing * (14 + k * 8) + Math.sin(cycle * Math.PI * 2) * 2);
+          const zy = Math.round(groundY - 34 - cycle * 18);
+          ctx.globalAlpha = (1 - cycle) * 0.9;
+          ctx.fillStyle = pal.rim;
+          const z = ['1111', '..1.', '.1..', '1111'];
+          for (let r = 0; r < z.length; r++) {
+            for (let c = 0; c < z[r].length; c++) {
+              if (z[r][c] === '1') ctx.fillRect(zx + c * 2, zy + r * 2, 2, 2);
+            }
           }
         }
       }
@@ -576,6 +879,8 @@
     }
 
     function triggerJump(strong = false) {
+      idleMs = 0;
+      wasDeepIdle = false;
       if (isJumping) return;
       isJumping = true;
       foxVy = strong ? -7.6 : -6.6;
@@ -644,13 +949,13 @@
     let lastTime = performance.now();
 
     function tick(now) {
-      const elapsedFrames = (now - lastTime) / 16.667;
-      const dt = Number.isFinite(elapsedFrames) ? Math.min(2.2, Math.max(0, elapsedFrames)) : 0;
+      const elapsedMs = Number.isFinite(now - lastTime) ? Math.min(48, Math.max(0, now - lastTime)) : 16.667;
+      const dt = elapsedMs / 16.667;
       if (Number.isFinite(now)) lastTime = now;
 
       const reduced = reducedMotionMQ && reducedMotionMQ.matches;
 
-      // Avance de la animación de pixelado (SOLO activa al entrar o salir de 'pixel')
+      // Transición exclusiva al entrar o salir de 'pixel'
       if (pixelTransition) {
         pixelTransition.progress = Math.min(1, pixelTransition.progress + dt / 18);
         if (pixelTransition.progress >= 1) {
@@ -668,7 +973,7 @@
 
       const pal = getPalette();
 
-      // Desplazamiento determinista del mapa acoplado al scroll del usuario
+      // Desplazamiento determinista del mapa acoplado al scroll
       const prevWorldX = worldX;
       const diffWorld = targetWorldX - worldX;
       if (Math.abs(diffWorld) > 0.15) {
@@ -681,7 +986,8 @@
 
       if (!reduced && speed > 0.35) {
         isMoving = true;
-        idleTime = 0;
+        idleMs = 0;
+        wasDeepIdle = false;
         facing = deltaWorld >= 0 ? 1 : -1;
         runFrameAcc = (runFrameAcc + Math.min(0.55, 0.12 + speed * 0.042) * dt) % SHEET_FRAME_COUNT;
         if (!isJumping && Math.random() < 0.16 * dt) {
@@ -689,14 +995,12 @@
         }
       } else {
         isMoving = false;
-        idleTime += dt;
+        if (!isJumping) {
+          idleMs += elapsedMs;
+        }
       }
 
-      if (arcTrack) {
-        arcTrack.style.strokeDashoffset = `${worldX * 0.65}px`;
-      }
-
-      // Detección de obstáculos fijos del mapa al desplazarse (nunca en las paradas)
+      // Detectar obstáculos fijos del mapa al desplazarse
       if (!reduced && isMoving && !isJumping) {
         for (const ob of MAP_OBSTACLES) {
           const screenX = FOX_X + (ob.worldX - worldX);
@@ -708,7 +1012,7 @@
         }
       }
 
-      // La gravedad siempre completa el aterrizaje aunque el usuario frene el scroll a mitad de salto
+      // Gravedad garantizada hasta aterrizar
       if (isJumping) {
         foxJumpY += foxVy * dt;
         foxVy += 0.46 * dt;
@@ -718,6 +1022,13 @@
           isJumping = false;
           spawnParticles(FOX_X, arcYAt(FOX_X) - 2, 4, false);
         }
+      }
+
+      // Pequeño puff suave cuando pasa de sentado atento (D1, 0-5s) a descanso profundo (D2, >=5s)
+      const isDeepIdle = !isMoving && !isJumping && idleMs >= 5000;
+      if (isDeepIdle && !wasDeepIdle) {
+        wasDeepIdle = true;
+        if (!reduced) spawnParticles(FOX_X, arcYAt(FOX_X) - 4, 4, false);
       }
 
       for (let i = particles.length - 1; i >= 0; i--) {
@@ -735,10 +1046,11 @@
       ctx.imageSmoothingEnabled = !isPixelTheme;
       if (!isPixelTheme) ctx.imageSmoothingQuality = 'high';
 
-      // 0. Acabado sutil del terreno sobre el arco
-      drawTerrainAccent(pal);
+      // 0. Capa de paralaje lento (0.35x) detrás del horizonte + superficie rica del planeta
+      drawParallaxLayer(pal);
+      drawPlanetSurface(pal);
 
-      // 1. Obstáculos fijos del mapa (persisten y solo cambian de apariencia al cambiar de estilo)
+      // 1. Obstáculos fijos del mapa
       for (const ob of MAP_OBSTACLES) {
         const screenX = FOX_X + (ob.worldX - worldX);
         if (screenX < 24 || screenX > CANVAS_W - 24) continue;
@@ -758,9 +1070,10 @@
       // 2. Sombra del zorro
       const groundY = arcYAt(FOX_X);
       const shadowScale = Math.max(0.45, 1 + foxJumpY / 68);
+      const shadowW = (!isMoving && !isJumping && !isDeepIdle) ? 22 : 28;
       ctx.fillStyle = pal.shadow;
       ctx.beginPath();
-      ctx.ellipse(FOX_X, groundY - 1, 28 * shadowScale, 3.5 * shadowScale, 0, 0, Math.PI * 2);
+      ctx.ellipse(FOX_X, groundY - 1, shadowW * shadowScale, 3.5 * shadowScale, 0, 0, Math.PI * 2);
       ctx.fill();
 
       // 3. Partículas
@@ -777,67 +1090,88 @@
       }
       ctx.globalAlpha = 1;
 
-      // 4. Zorro (en reposo: pose idle tranquila + respiración 1px; al desplazarse: galope + salto)
-      let frameIdx;
-      let tilt = 0;
-      let idleBreathY = 0;
-      if (reduced) {
-        frameIdx = 0;
-      } else if (isJumping) {
-        frameIdx = foxVy < 0.6 ? 4 : 0;
-        tilt = foxVy < 0.6 ? -0.14 : 0.08;
-      } else if (isMoving) {
-        frameIdx = Math.floor(runFrameAcc) % SHEET_FRAME_COUNT;
-      } else {
-        frameIdx = 0;
-        idleBreathY = Math.sin(now * 0.0028) * 1.1;
-      }
+      // 4. Zorro: Galope/Salto vs. Descanso D1 (0-5s sentado atento) -> D2 (>5s pose por estilo)
+      const useIdlePose = !isMoving && !isJumping;
+      const idlePoseIdx = isDeepIdle ? 1 : 0;
 
-      const sheet = !isPixelTheme ? spriteSheets[theme] : null;
-      if (!isPixelTheme && sheet && sheet.complete && sheet.naturalWidth > 0) {
-        ctx.save();
-        ctx.translate(FOX_X, groundY + foxJumpY + idleBreathY + 3);
-        if (facing < 0) ctx.scale(-1, 1);
-        if (tilt !== 0) ctx.rotate(tilt);
+      if (!isPixelTheme) {
+        const activeSheet = useIdlePose ? idleSheets[theme] : runSheets[theme];
+        const fallbackSheet = runSheets[theme];
+        const sheet = (activeSheet && activeSheet.complete && activeSheet.naturalWidth > 0)
+          ? activeSheet
+          : fallbackSheet;
 
-        if (mode === 'dark' && theme === 'gamer') {
-          ctx.shadowColor = 'rgba(0, 245, 212, 0.45)';
-          ctx.shadowBlur = 9;
-        } else if (mode === 'dark' && theme === 'elegante') {
-          ctx.shadowColor = 'rgba(229, 192, 123, 0.35)';
-          ctx.shadowBlur = 7;
+        if (sheet && sheet.complete && sheet.naturalWidth > 0) {
+          let frameIdx = 0;
+          let tilt = 0;
+          let breathScaleY = 1;
+
+          if (useIdlePose && sheet === activeSheet) {
+            frameIdx = idlePoseIdx;
+            if (!reduced) {
+              breathScaleY = 1 + Math.sin(now * (isDeepIdle ? 0.002 : 0.0032)) * 0.016;
+            }
+          } else if (isJumping) {
+            frameIdx = foxVy < 0.6 ? 4 : 0;
+            tilt = foxVy < 0.6 ? -0.14 : 0.08;
+          } else {
+            frameIdx = Math.floor(runFrameAcc) % SHEET_FRAME_COUNT;
+          }
+
+          ctx.save();
+          ctx.translate(FOX_X, groundY + foxJumpY + 3);
+          if (facing < 0) ctx.scale(-1, 1);
+          if (tilt !== 0) ctx.rotate(tilt);
+          if (breathScaleY !== 1) ctx.scale(1, breathScaleY);
+
+          if (mode === 'dark' && theme === 'gamer') {
+            // En D2 (>5s) de cyberpunk, el glow pulsa suavemente entre cian y magenta
+            const cyberPulse = isDeepIdle ? (0.5 + 0.5 * Math.sin(now * 0.003)) : 0;
+            ctx.shadowColor = cyberPulse > 0.55 ? 'rgba(217, 70, 239, 0.55)' : 'rgba(0, 245, 212, 0.48)';
+            ctx.shadowBlur = isDeepIdle ? (7 + cyberPulse * 5) : 9;
+          } else if (mode === 'dark' && theme === 'elegante') {
+            ctx.shadowColor = 'rgba(229, 192, 123, 0.35)';
+            ctx.shadowBlur = 7;
+          }
+
+          clipSmoothFoxByPixels(-FOX_DRAW_W / 2, -FOX_DRAW_H, FOX_DRAW_W, FOX_DRAW_H);
+          ctx.drawImage(
+            sheet,
+            frameIdx * SHEET_FRAME_W,
+            0,
+            SHEET_FRAME_W,
+            SHEET_FRAME_H,
+            -FOX_DRAW_W / 2,
+            -FOX_DRAW_H,
+            FOX_DRAW_W,
+            FOX_DRAW_H
+          );
+          ctx.restore();
         }
-
-        clipSmoothFoxByPixels(-FOX_DRAW_W / 2, -FOX_DRAW_H, FOX_DRAW_W, FOX_DRAW_H);
-        ctx.drawImage(
-          sheet,
-          frameIdx * SHEET_FRAME_W,
-          0,
-          SHEET_FRAME_W,
-          SHEET_FRAME_H,
-          -FOX_DRAW_W / 2,
-          -FOX_DRAW_H,
-          FOX_DRAW_W,
-          FOX_DRAW_H
-        );
-        ctx.restore();
       } else {
         const pixelColors = PALETTES.pixel[mode] ? PALETTES.pixel[mode].fox : PALETTES.pixel.dark.fox;
-        const pFrame = PIXEL_FOX_RUN[frameIdx];
+        let pFrame;
+        if (useIdlePose) {
+          pFrame = PIXEL_FOX_IDLE[idlePoseIdx];
+        } else if (isJumping) {
+          pFrame = PIXEL_FOX_RUN[foxVy < 0.6 ? 4 : 0];
+        } else {
+          pFrame = PIXEL_FOX_RUN[Math.floor(runFrameAcc) % SHEET_FRAME_COUNT];
+        }
         drawPixelMatrix(
           pFrame,
           pixelColors,
           FOX_X,
-          Math.round(groundY + foxJumpY + Math.round(idleBreathY) + 3),
+          Math.round(groundY + foxJumpY + 3),
           PIXEL_FOX_SCALE,
           facing < 0,
           true
         );
       }
 
-      // 5. Micro-guiño en reposo según estilo
-      if (!isMoving && !isJumping && !reduced && idleTime > 20) {
-        drawIdleDetail(pal, groundY, now);
+      // 5. Detalle ambiental sutil en etapa D2 (>5s quieto)
+      if (isDeepIdle && !reduced) {
+        drawDeepIdleAmbient(pal, groundY, now);
       }
 
       requestAnimationFrame(tick);
@@ -851,7 +1185,6 @@
         const targetMode = nextMode || mode;
         const reduced = reducedMotionMQ && reducedMotionMQ.matches;
 
-        // Si se pide aplicar de inmediato (carga inicial) o solo cambia modo claro/oscuro
         if (immediate || targetTheme === theme) {
           if (immediate) pixelTransition = null;
           theme = targetTheme;
@@ -861,9 +1194,6 @@
         }
 
         const involvesPixel = theme === 'pixel' || targetTheme === 'pixel';
-
-        // El mapa determinista y sus obstáculos nunca se reinician al cambiar de estilo.
-        // SOLO animar desintegración/armado por píxeles cuando entramos a 'pixel' o salimos de 'pixel'.
         if (involvesPixel && !reduced) {
           pixelTransition = {
             phase: 'out',

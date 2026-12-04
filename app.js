@@ -15,7 +15,6 @@
   const viewport = document.getElementById('viewport');
   const scenes = Array.from(document.querySelectorAll('.scene'));
   const navLinks = Array.from(document.querySelectorAll('[data-goto]'));
-  const arcTrack = document.getElementById('horizon-ticks');
   const themeLabel = document.getElementById('horizon-label');
   const prevThemeBtn = document.getElementById('theme-prev');
   const nextThemeBtn = document.getElementById('theme-next');
@@ -27,7 +26,7 @@
   const foxHitbox = document.getElementById('fox-hitbox');
 
   const runner = runnerCanvas && window.createFoxRunner
-    ? window.createFoxRunner(runnerCanvas, { arcTrack })
+    ? window.createFoxRunner(runnerCanvas)
     : null;
 
   let themeIndex = 0;
