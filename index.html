@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=15" />
 </head>
 <body class="antialiased">
   <div class="ambient-layer" aria-hidden="true"></div>
@@ -276,8 +276,8 @@
               </div>
             </div>
 
-            <div class="md:col-span-12 studio-card p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
+            <div class="md:col-span-12 studio-card p-4 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+              <div class="flex flex-col">
                 <p class="font-semibold text-xs uppercase tracking-wider t-muted mb-2.5">Frontend &amp; Mobile</p>
                 <div class="flex flex-wrap gap-1.5">
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="">React</span>
@@ -287,13 +287,13 @@
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="">Flutter</span>
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" alt="">Dart</span>
                 </div>
-                <div class="pixel-xp-bar mt-2.5">
+                <div class="pixel-xp-bar mt-auto pt-3">
                   <div class="flex justify-between text-[10px] t-muted mb-1"><span>LVL FRONTEND</span><span>85%</span></div>
                   <div class="h-1.5 rounded-full t-subtle overflow-hidden"><div class="h-full rounded-full" style="width:85%; background: var(--accent);"></div></div>
                 </div>
               </div>
 
-              <div>
+              <div class="flex flex-col">
                 <p class="font-semibold text-xs uppercase tracking-wider t-muted mb-2.5">Backend &amp; Lenguajes</p>
                 <div class="flex flex-wrap gap-1.5">
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="">Python</span>
@@ -302,13 +302,13 @@
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="">Java</span>
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="">C</span>
                 </div>
-                <div class="pixel-xp-bar mt-2.5">
+                <div class="pixel-xp-bar mt-auto pt-3">
                   <div class="flex justify-between text-[10px] t-muted mb-1"><span>LVL BACKEND</span><span>74%</span></div>
                   <div class="h-1.5 rounded-full t-subtle overflow-hidden"><div class="h-full rounded-full" style="width:74%; background: var(--accent);"></div></div>
                 </div>
               </div>
 
-              <div>
+              <div class="flex flex-col">
                 <p class="font-semibold text-xs uppercase tracking-wider t-muted mb-2.5">Datos &amp; Herramientas</p>
                 <div class="flex flex-wrap gap-1.5">
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="">MySQL</span>
@@ -316,7 +316,7 @@
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="">Git</span>
                   <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="">Google Cloud</span>
                 </div>
-                <div class="pixel-xp-bar mt-2.5">
+                <div class="pixel-xp-bar mt-auto pt-3">
                   <div class="flex justify-between text-[10px] t-muted mb-1"><span>LVL TOOLS &amp; IA</span><span>88%</span></div>
                   <div class="h-1.5 rounded-full t-subtle overflow-hidden"><div class="h-full rounded-full" style="width:88%; background: var(--accent);"></div></div>
                 </div>
@@ -404,84 +404,18 @@
     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
   </button>
 
-  <!-- HORIZONTE CURVO INFERIOR + ZORRO -->
+  <!-- HORIZONTE CURVO INFERIOR + ZORRO PIXEL ART & OBSTÁCULOS -->
   <div class="horizon-dock" aria-label="Selector de universo y recorrido">
-    <div id="fox-stage" class="fox-stage" title="Haz clic en el zorro para cambiar de universo">
-      <div class="fox-flip">
-        <!-- Estela neón dentro de .fox-flip (siempre sale por la cola, nunca en la cara) -->
-        <svg class="gamer-speed-lines" width="44" height="16" viewBox="0 0 44 16" fill="none">
-          <line x1="4" y1="4" x2="40" y2="4" stroke="#00f5d4" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-          <line x1="14" y1="9" x2="42" y2="9" stroke="#a855f7" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-          <line x1="2" y1="13" x2="32" y2="13" stroke="#00f5d4" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
-        </svg>
-
-        <!-- 1. ZORRO MINIMALISTA -->
-        <svg class="fox-art fox-art-minimal" width="96" height="58" viewBox="0 0 110 66" fill="none">
-          <g class="fox-body-group">
-            <g class="fox-tail">
-              <path d="M32 34 C19 36, 11 45, 7 50 C14 52, 23 50, 31 43 Z" fill="#E0632B"/>
-              <path d="M16 44 C11 47, 8 49, 7 50 C11 51, 15 51, 19 49 Z" fill="#FAF6EF"/>
-            </g>
-            <path class="fox-leg-b" d="M38 41 L35 54 L32 61 L36 61 L40 53 L43 42 Z" fill="#1F1D1B"/>
-            <path class="fox-leg-a" d="M46 42 L48 53 L47 61 L51 61 L52 52 L50 42 Z" fill="#C44E1E"/>
-            <path class="fox-leg-b" d="M68 41 L66 53 L64 61 L68 61 L71 52 L73 41 Z" fill="#1F1D1B"/>
-            <path class="fox-leg-a" d="M74 40 L79 52 L84 61 L88 60 L82 50 L78 39 Z" fill="#1F1D1B"/>
-            <path d="M30 35 C38 28, 56 27, 73 29 L82 22 L87 12 L90 19 L93 13 L95 21 L104 28 L97 32 C90 35, 84 40, 77 44 C64 46, 46 46, 33 42 Z" fill="#E0632B"/>
-            <path d="M78 32 C85 28, 93 27, 102 28 L96 32 C89 35, 84 40, 77 44 C73 42, 74 36, 78 32 Z" fill="#FAF6EF"/>
-            <path d="M87.5 14.5 L89.5 19.5 L86 19.5 Z" fill="#FAF6EF" opacity="0.85"/>
-            <circle cx="94.5" cy="24.5" r="1.3" fill="#1F1D1B"/>
-            <circle cx="104" cy="28" r="1.4" fill="#1F1D1B"/>
-          </g>
-        </svg>
-
-        <!-- 2. ZORRO ELEGANTE (Marfil & oro champaña con corbatín sutil) -->
-        <svg class="fox-art fox-art-elegante" width="96" height="58" viewBox="0 0 110 66" fill="none">
-          <g class="fox-body-group">
-            <g class="fox-tail">
-              <path d="M32 34 C19 36, 11 45, 7 50 C14 52, 23 50, 31 43 Z" fill="#E5C07B"/>
-              <path d="M16 44 C11 47, 8 49, 7 50 C11 51, 15 51, 19 49 Z" fill="#FAF6EF"/>
-            </g>
-            <path class="fox-leg-b" d="M38 41 L35 54 L32 61 L36 61 L40 53 L43 42 Z" fill="#B89352"/>
-            <path class="fox-leg-a" d="M46 42 L48 53 L47 61 L51 61 L52 52 L50 42 Z" fill="#E5C07B"/>
-            <path class="fox-leg-b" d="M68 41 L66 53 L64 61 L68 61 L71 52 L73 41 Z" fill="#B89352"/>
-            <path class="fox-leg-a" d="M74 40 L79 52 L84 61 L88 60 L82 50 L78 39 Z" fill="#E5C07B"/>
-            <path d="M30 35 C38 28, 56 27, 73 29 L82 22 L87 12 L90 19 L93 13 L95 21 L104 28 L97 32 C90 35, 84 40, 77 44 C64 46, 46 46, 33 42 Z" fill="#2A2420" stroke="#E5C07B" stroke-width="1.3"/>
-            <path d="M78 32 C85 28, 93 27, 102 28 L96 32 C89 35, 84 40, 77 44 C73 42, 74 36, 78 32 Z" fill="#F7F1E8"/>
-            <path d="M81 35 L85 37.5 L81 40 Z M89 35 L85 37.5 L89 40 Z" fill="#E5C07B"/>
-            <circle cx="85" cy="37.5" r="1.4" fill="#0E0C0B"/>
-            <circle cx="94.5" cy="24.5" r="1.3" fill="#E5C07B"/>
-            <circle cx="104" cy="28" r="1.4" fill="#E5C07B"/>
-          </g>
-        </svg>
-
-        <!-- 3. ZORRO GAMER / CYBER -->
-        <svg class="fox-art fox-art-gamer" width="96" height="58" viewBox="0 0 110 66" fill="none">
-          <g class="fox-body-group">
-            <g class="fox-tail">
-              <path d="M32 34 C19 36, 11 44, 6 49 C14 50, 23 48, 32 41 Z" fill="#A855F7"/>
-              <path d="M15 43 C10 46, 7 48, 6 49 C11 49.5, 15 49, 19 47 Z" fill="#00F5D4"/>
-            </g>
-            <path class="fox-leg-b" d="M38 41 L32 56 L36 59 L43 42 Z" fill="#00F5D4"/>
-            <path class="fox-leg-a" d="M47 41 L52 58 L56 56 L51 41 Z" fill="#A855F7"/>
-            <path class="fox-leg-b" d="M68 41 L63 58 L67 59 L73 41 Z" fill="#A855F7"/>
-            <path class="fox-leg-a" d="M75 39 L87 57 L91 54 L79 38 Z" fill="#00F5D4"/>
-            <path d="M30 35 C38 28, 56 27, 73 29 L82 22 L87 12 L90 19 L93 13 L95 21 L104 28 L97 32 C90 35, 84 40, 77 44 C64 46, 46 46, 33 42 Z" fill="#0E1530" stroke="#00F5D4" stroke-width="1.6"/>
-            <path d="M78 32 C85 28, 93 27, 102 28 L96 32 C89 35, 84 40, 77 44 Z" fill="#00F5D4" opacity="0.24"/>
-            <circle cx="94.5" cy="24.5" r="1.6" fill="#00F5D4"/>
-          </g>
-        </svg>
-
-        <!-- 4. ZORRO PIXEL-ART HD (24x16 píxeles + desintegración píxel a píxel) -->
-        <canvas id="pixel-fox-canvas" class="fox-art fox-art-pixel" width="96" height="60"></canvas>
-      </div>
-    </div>
-
     <!-- Arco curvo giratorio -->
     <svg id="horizon-svg" class="horizon-svg" viewBox="0 0 820 82" preserveAspectRatio="none" aria-hidden="true">
       <path d="M 0 82 Q 410 -46 820 82 L 820 82 L 0 82 Z" fill="var(--arc-fill)" />
       <path d="M 10 82 Q 410 -42 810 82" fill="none" stroke="var(--arc-stroke)" stroke-width="5.5" stroke-linecap="round" />
       <path id="horizon-ticks" d="M 10 82 Q 410 -42 810 82" fill="none" stroke="var(--bg)" stroke-width="2" stroke-dasharray="3 18" opacity="0.65" />
     </svg>
+
+    <!-- Motor único Pixel Art: zorro + obstáculos temáticos por estilo (220px de alto para que nunca se corte al saltar) -->
+    <canvas id="fox-runner-canvas" class="fox-runner-canvas" width="820" height="220" aria-hidden="true"></canvas>
+    <button id="fox-hitbox" type="button" class="fox-hitbox" aria-label="Hacer saltar al zorro" title="Haz clic para hacer saltar al zorro"></button>
 
     <!-- Selector de estilo fijo dentro del arco -->
     <div class="horizon-switcher" role="group" aria-label="Cambiar estilo visual">
@@ -506,6 +440,7 @@
     </div>
   </div>
 
-  <script src="./app.js?v=6"></script>
+  <script src="./fox-runner.js?v=16"></script>
+  <script src="./app.js?v=16"></script>
 </body>
 </html>

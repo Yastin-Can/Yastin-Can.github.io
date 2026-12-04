@@ -444,14 +444,34 @@ html, body {
 .tech-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 5.5px;
+  padding: 4px 9px;
   border-radius: 8px;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
-  font-size: 11.5px;
+  font-size: 11px;
+  line-height: 1.2;
   font-weight: 500;
   color: var(--text);
+  white-space: nowrap;
+}
+
+[data-theme="pixel"] .tech-pill {
+  font-size: 10.5px;
+  padding: 4px 7.5px;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) and (max-width: 980px) {
+  .tech-pill {
+    padding: 3.5px 7px;
+    font-size: 10.5px;
+    gap: 4.5px;
+  }
+  [data-theme="pixel"] .tech-pill {
+    font-size: 10px;
+    padding: 3.5px 6.5px;
+  }
 }
 
 .tech-pill img {
@@ -503,8 +523,9 @@ html, body {
   bottom: 0;
   transform: translateX(-50%);
   width: min(820px, 100vw);
-  height: 122px;
-  z-index: 45;
+  height: 124px;
+  z-index: 60;
+  overflow: visible;
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -519,96 +540,45 @@ html, body {
   left: 0;
   width: 100%;
   height: 82px;
+  z-index: 1;
   pointer-events: auto;
   cursor: grab;
 }
 .horizon-svg:active { cursor: grabbing; }
 
-.fox-stage {
+.fox-runner-canvas {
   position: absolute;
-  bottom: 54px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 112px;
-  height: 64px;
-  pointer-events: auto;
-  cursor: pointer;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-/* El wrapper flip gira TANTO el zorro COMO su estela Gamer para que nunca salga en la cara */
-.fox-flip {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  transition: transform 0.16s ease;
-}
-
-.fox-stage.facing-left .fox-flip {
-  transform: scaleX(-1);
-}
-
-.fox-art {
-  display: none;
-  width: 96px;
-  height: 58px;
-  overflow: visible;
-}
-
-[data-theme="minimal"] .fox-art-minimal { display: block; }
-[data-theme="elegante"] .fox-art-elegante { display: block; }
-[data-theme="gamer"] .fox-art-gamer { display: block; }
-[data-theme="pixel"] .fox-art-pixel { display: block; }
-
-.fox-leg-a, .fox-leg-b, .fox-tail {
-  transform-box: fill-box;
-  transform-origin: top center;
-}
-
-@keyframes legSwingA { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(-20deg); } }
-@keyframes legSwingB { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(20deg); } }
-@keyframes foxBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
-@keyframes tailWag { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(6deg); } }
-@keyframes easterHop {
-  0% { transform: translateX(-50%) translateY(0) scale(1); }
-  40% { transform: translateX(-50%) translateY(-16px) scale(1.05); }
-  100% { transform: translateX(-50%) translateY(0) scale(1); }
-}
-
-.fox-stage.moving .fox-body-group { animation: foxBob 0.34s ease-in-out infinite; }
-.fox-stage.moving .fox-leg-a { animation: legSwingA 0.34s ease-in-out infinite; }
-.fox-stage.moving .fox-leg-b { animation: legSwingB 0.34s ease-in-out infinite; }
-.fox-stage.moving .fox-tail { animation: tailWag 0.34s ease-in-out infinite; }
-
-[data-theme="gamer"] .fox-stage.moving .fox-body-group { animation-duration: 0.22s; }
-[data-theme="gamer"] .fox-stage.moving .fox-leg-a { animation-duration: 0.22s; }
-[data-theme="gamer"] .fox-stage.moving .fox-leg-b { animation-duration: 0.22s; }
-
-.fox-stage.easter-hop { animation: easterHop 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-
-/* Estela Gamer siempre detrás de la cola (dentro de .fox-flip) */
-.gamer-speed-lines {
-  position: absolute;
-  bottom: 16px;
-  left: -34px;
-  width: 44px;
-  height: 16px;
-  opacity: 0;
-  transition: opacity 0.16s ease;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 220px;
+  z-index: 2;
   pointer-events: none;
 }
 
-[data-theme="gamer"] .fox-stage.moving .gamer-speed-lines {
-  opacity: 1;
+[data-theme="pixel"] .fox-runner-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.fox-hitbox {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 66px;
+  z-index: 3;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 /* Selector fijo dentro del arco */
 .horizon-switcher {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   margin-bottom: 10px;
   pointer-events: auto;
   display: inline-flex;

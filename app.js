@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YASTIN VILLARROEL CANCINO — HORIZONTE CURVO + ZORRO PIXEL HD (24x16)
+   YASTIN VILLARROEL CANCINO — HORIZONTE CURVO + FOX RUNNER PIXEL ART (v7)
    ========================================================================== */
 
 (() => {
@@ -15,7 +15,6 @@
   const viewport = document.getElementById('viewport');
   const scenes = Array.from(document.querySelectorAll('.scene'));
   const navLinks = Array.from(document.querySelectorAll('[data-goto]'));
-  const foxStage = document.getElementById('fox-stage');
   const arcTrack = document.getElementById('horizon-ticks');
   const themeLabel = document.getElementById('horizon-label');
   const prevThemeBtn = document.getElementById('theme-prev');
@@ -24,6 +23,12 @@
   const prevSceneBtn = document.getElementById('scene-prev');
   const nextSceneBtn = document.getElementById('scene-next');
   const modeToggleBtn = document.getElementById('mode-toggle');
+  const runnerCanvas = document.getElementById('fox-runner-canvas');
+  const foxHitbox = document.getElementById('fox-hitbox');
+
+  const runner = runnerCanvas && window.createFoxRunner
+    ? window.createFoxRunner(runnerCanvas, { arcTrack })
+    : null;
 
   let themeIndex = 0;
   let currentMode = 'light';
@@ -37,6 +42,7 @@
       modeToggleBtn.setAttribute('title', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
       modeToggleBtn.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
     }
+    if (runner) runner.setTheme(THEME_ORDER[themeIndex], currentMode);
     if (persist) {
       try { localStorage.setItem('yastin_portfolio_mode', currentMode); } catch {}
     }
@@ -48,18 +54,22 @@
     });
   }
 
-  function applyThemeByIndex(idx) {
+  function applyThemeByIndex(idx, immediate = false) {
     themeIndex = ((idx % THEME_ORDER.length) + THEME_ORDER.length) % THEME_ORDER.length;
     const key = THEME_ORDER[themeIndex];
     root.setAttribute('data-theme', key);
     themeLabel.textContent = THEME_LABELS[key];
+    if (runner) runner.setTheme(key, currentMode, immediate);
     try { localStorage.setItem('yastin_portfolio_theme', key); } catch {}
-    if (key === 'pixel') triggerPixelDisintegrate();
   }
 
   prevThemeBtn.addEventListener('click', () => applyThemeByIndex(themeIndex - 1));
   nextThemeBtn.addEventListener('click', () => applyThemeByIndex(themeIndex + 1));
   themeLabel.addEventListener('click', () => applyThemeByIndex(themeIndex + 1));
+
+  if (foxHitbox && runner) {
+    foxHitbox.addEventListener('click', () => runner.triggerJump(true));
+  }
 
   let dragStartX = null;
   horizonSvg.addEventListener('pointerdown', (e) => { dragStartX = e.clientX; });
@@ -72,27 +82,11 @@
     }
   });
 
-  // Easter Egg al hacer clic en el zorro
-  foxStage.addEventListener('click', () => {
-    const key = THEME_ORDER[themeIndex];
-    if (key === 'pixel') {
-      triggerPixelDisintegrate();
-      setTimeout(() => applyThemeByIndex(themeIndex + 1), 650);
-    } else {
-      foxStage.classList.remove('easter-hop');
-      void foxStage.offsetWidth;
-      foxStage.classList.add('easter-hop');
-      setTimeout(() => applyThemeByIndex(themeIndex + 1), 220);
-    }
-  });
-
-  // --- SCROLL HORIZONTAL SUAVE + ROTACIÓN DEL TERRENO ---
+  // --- SCROLL HORIZONTAL SUAVE ---
   const isDesktop = () => window.innerWidth >= 960;
   let targetScrollX = 0;
   let smoothScrollX = 0;
   let lastPos = 0;
-  let dashOffset = 0;
-  let moveTimer = null;
   let lastSceneIdx = 0;
 
   function maxScrollX() {
@@ -132,21 +126,13 @@
 
   function updateWorld(progress, velocity) {
     const clamped = Math.max(0, Math.min(1, progress));
-
-    if (Math.abs(velocity) > 0.35) {
-      dashOffset += velocity * 0.45;
-      if (arcTrack) arcTrack.style.strokeDashoffset = `${dashOffset}px`;
-
-      foxStage.classList.add('moving');
-      foxStage.classList.toggle('facing-left', velocity < 0);
-      clearTimeout(moveTimer);
-      moveTimer = setTimeout(() => foxStage.classList.remove('moving'), 160);
+    if (runner && Math.abs(velocity) > 0.35) {
+      runner.nudgeVelocity(velocity);
     }
 
     const activeIdx = Math.round(clamped * (scenes.length - 1));
     if (activeIdx !== lastSceneIdx) {
       lastSceneIdx = activeIdx;
-      if (THEME_ORDER[themeIndex] === 'pixel') triggerPixelDisintegrate();
     }
 
     navLinks.forEach((l) => l.classList.toggle('active', Number(l.dataset.goto) === activeIdx));
@@ -171,105 +157,6 @@
       lastPos = y;
     }
     requestAnimationFrame(animateLoop);
-  }
-
-  // --- ZORRO PIXEL-ART HD (24x16 píxeles, 4 tonos + desintegración píxel a píxel) ---
-  const pCanvas = document.getElementById('pixel-fox-canvas');
-  const ctx = pCanvas.getContext('2d');
-  // O=naranja vivo, S=sombra terracota, W=crema, D=patas oscuras, E=ojo/nariz
-  const FOX_GRID = [
-    '................O..O....',
-    '...............OO.OO....',
-    '...............OWOOWO...',
-    '..............OOOOOOO...',
-    '..............OOEOOOOO..',
-    '.............OOOOOOOOWW.',
-    '...WWW......OOOOOOOOWWW.',
-    '..WWWOO....OOOOOOOOOWW..',
-    '.WWOOOOO..OOOOOOOOOOW...',
-    '.WOOOOOO.OOOOOOOOOOO....',
-    '..OOOOOSSOOOOOOOOO......',
-    '...SSSSSSOOOWWWOO.......',
-    '.......SOO....OO........',
-    '.......SO.....SO........',
-    '......DD......DD........',
-    '.....DD.......DD........'
-  ];
-  const PALETTE = {
-    O: '#ff9f1c',
-    S: '#d96b14',
-    W: '#faf6eb',
-    D: '#1a1829',
-    E: '#0c0b14'
-  };
-  const CELL = 3.2;
-  const particles = [];
-
-  for (let r = 0; r < FOX_GRID.length; r++) {
-    for (let c = 0; c < FOX_GRID[r].length; c++) {
-      const ch = FOX_GRID[r][c];
-      if (ch === '.') continue;
-      const hx = 10 + c * CELL;
-      const hy = 4 + r * CELL;
-      particles.push({ hx, hy, x: hx, y: hy, vx: 0, vy: 0, color: PALETTE[ch], alpha: 1 });
-    }
-  }
-
-  let pixelState = 'idle';
-  let pixelTimer = 0;
-
-  function triggerPixelDisintegrate() {
-    pixelState = 'scatter';
-    pixelTimer = 0;
-    particles.forEach((p) => {
-      const angle = Math.random() * Math.PI * 2;
-      const spd = 1.3 + Math.random() * 2.8;
-      p.vx = Math.cos(angle) * spd;
-      p.vy = Math.sin(angle) * spd - 1.1;
-      p.alpha = 1;
-    });
-  }
-
-  function renderPixelFox() {
-    ctx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-    const moving = foxStage.classList.contains('moving');
-    const t = performance.now() * 0.022;
-    const bob = moving ? Math.sin(t) * 2.0 : 0;
-
-    if (pixelState === 'scatter') {
-      pixelTimer++;
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.94;
-        p.vy *= 0.94;
-        p.alpha = Math.max(0.08, p.alpha - 0.032);
-      });
-      if (pixelTimer > 26) { pixelState = 'reform'; pixelTimer = 0; }
-    } else if (pixelState === 'reform') {
-      pixelTimer++;
-      let done = true;
-      particles.forEach((p) => {
-        p.x += (p.hx - p.x) * 0.16;
-        p.y += (p.hy - p.y) * 0.16;
-        p.alpha = Math.min(1, p.alpha + 0.07);
-        if (Math.hypot(p.hx - p.x, p.hy - p.y) > 0.35) done = false;
-      });
-      if (done || pixelTimer > 42) {
-        particles.forEach((p) => { p.x = p.hx; p.y = p.hy; p.alpha = 1; });
-        pixelState = 'idle';
-      }
-    }
-
-    particles.forEach((p) => {
-      ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.roundRect(p.x, p.y + (pixelState === 'idle' ? bob : 0), CELL - 0.25, CELL - 0.25, 0.85);
-      ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(renderPixelFox);
   }
 
   // --- SPOTLIGHT + LIGHTBOX + TECLADO ---
@@ -299,19 +186,23 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
     else if (e.key === 'Tab') { e.preventDefault(); applyThemeByIndex(themeIndex + 1); }
+    else if (e.key === ' ' && !lightbox.classList.contains('open') && runner) {
+      e.preventDefault();
+      runner.triggerJump(true);
+    }
     else if (isDesktop() && !lightbox.classList.contains('open')) {
       if (e.key === 'ArrowRight') goToScene(lastSceneIdx + 1);
       if (e.key === 'ArrowLeft') goToScene(lastSceneIdx - 1);
     }
   });
 
-  const saved = (() => { try { return localStorage.getItem('yastin_portfolio_theme'); } catch { return null; } })();
-  const initIdx = THEME_ORDER.indexOf(saved);
-  applyThemeByIndex(initIdx >= 0 ? initIdx : 0);
-
   const savedMode = (() => { try { return localStorage.getItem('yastin_portfolio_mode'); } catch { return null; } })();
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   applyMode(savedMode === 'light' || savedMode === 'dark' ? savedMode : (prefersDark ? 'dark' : 'light'), false);
+
+  const saved = (() => { try { return localStorage.getItem('yastin_portfolio_theme'); } catch { return null; } })();
+  const initIdx = THEME_ORDER.indexOf(saved);
+  applyThemeByIndex(initIdx >= 0 ? initIdx : 0, true);
 
   if (window.matchMedia) {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -323,5 +214,4 @@
   }
 
   requestAnimationFrame(animateLoop);
-  requestAnimationFrame(renderPixelFox);
 })();
