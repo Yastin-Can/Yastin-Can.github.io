@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Links — Yastin Villarroel Cancino (Elfruutas)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A0A0C'/><circle cx='16' cy='16' r='7' fill='%23F59E0B'/></svg>" />
+  <meta name="description" content="Enlaces directos a Brotal, AuraCut, Portafolio, YouTube, TikTok, GitHub y LinkedIn de Yastin Villarroel Cancino." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yastin Villarroel Cancino — Enlaces y Proyectos" />
+  <meta property="og:description" content="Brotal (open-source), AuraCut, Portafolio, YouTube, GitHub y LinkedIn." />
+  <meta property="og:url" content="https://yastin-can.github.io/links/" />
+  <meta name="theme-color" content="#0A0A0C" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --surface: #121216;
+      --surface-hover: #191920;
+      --border: #262630;
+      --border-strong: #3A3A48;
+      --text: #F4F4F5;
+      --muted: #C4C4CC;
+      --accent: #F59E0B;
+      --accent-soft: #1E1910;
+      --accent-border: #6B470A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .identity h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .handle {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .location {
+      margin-top: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    section + section {
+      margin-top: 28px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 58px;
+      padding: 13px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .link-row:hover,
+    .link-row:focus-visible {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .link-row.featured {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .link-row.featured:hover,
+    .link-row.featured:focus-visible {
+      border-color: var(--accent);
+    }
+
+    .link-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .link-title {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .link-detail {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .link-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 3px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .link-row.featured .tag {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .arrow {
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .link-row:hover .arrow {
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+
+    @media (max-width: 420px) {
+      .wrap {
+        padding: 24px 16px 44px;
+      }
+      .identity h1 {
+        font-size: 1.12rem;
+      }
+      .tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="avatar" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path d="M6 7L14 14H22L30 7L28 22L18 30L8 22L6 7Z" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round" fill="rgba(245,158,11,0.12)"/>
+          <path d="M13 20L15 22M23 20L21 22" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 26L18 28L20 26" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="identity">
+        <h1 id="brand">Yastin Villarroel Cancino</h1>
+        <p id="handle" class="handle">Elfrutas · IA, código y productos reales</p>
+        <p id="location" class="location">Chile · Ingeniería en Informática (PUCV)</p>
+      </div>
+    </header>
+
+    <div id="groups"></div>
+
+    <footer>
+      <span>yastin-can.github.io/links</span>
+      <button id="copy-url" class="copy-btn" type="button">Copiar enlace</button>
+    </footer>
+  </main>
+
+  <script src="./links-data.js"></script>
+  <script>
+    (function renderLinks() {
+      const cfg = window.LINKS_CONFIG;
+      if (!cfg) return;
+
+      document.getElementById("brand").textContent = cfg.brand;
+      document.getElementById("handle").textContent = cfg.handle;
+      document.getElementById("location").textContent = cfg.location;
+
+      const root = document.getElementById("groups");
+      const arrowSvg = '<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      cfg.groups.forEach((group) => {
+        const sec = document.createElement("section");
+        sec.setAttribute("aria-label", group.title);
+
+        const h2 = document.createElement("h2");
+        h2.className = "section-label";
+        h2.innerHTML = '<span class="section-dot" aria-hidden="true"></span>' + group.title;
+        sec.appendChild(h2);
+
+        const ul = document.createElement("ul");
+        ul.className = "list";
+
+        group.items.forEach((item) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.className = "link-row" + (item.featured ? " featured" : "");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML =
+            '<span class="link-text">' +
+              '<span class="link-title"></span>' +
+              '<span class="link-detail"></span>' +
+            '</span>' +
+            '<span class="link-meta">' +
+              (item.tag ? '<span class="tag"></span>' : '') +
+              arrowSvg +
+            '</span>';
+          a.querySelector(".link-title").textContent = item.label;
+          a.querySelector(".link-detail").textContent = item.detail;
+          if (item.tag) a.querySelector(".tag").textContent = item.tag;
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+
+        sec.appendChild(ul);
+        root.appendChild(sec);
+      });
+
+      const btn = document.getElementById("copy-url");
+      btn.addEventListener("click", async () => {
+        const url = "https://yastin-can.github.io/links/";
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = "Copiado";
+          setTimeout(() => { btn.textContent = "Copiar enlace"; }, 1800);
+        } catch {
+          btn.textContent = url;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
